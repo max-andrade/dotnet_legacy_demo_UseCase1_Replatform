@@ -1,0 +1,58 @@
+
+# trigger:
+# - main
+
+pool:
+    name: AzureMigratePool
+ 
+parameters:
+- name: buildConfiguration
+  displayName: 'Build Configuration'
+  type: string
+  default: 'Release'
+- name: port
+  displayName: 'siteport'
+  type: string
+  default: '56625'
+
+variables:
+  - group: IISServerCredentials
+  - name: buildConfiguration
+    value: 'Release'
+  - name: projectName
+    value: $(Build.BuildId)
+  - name: websiteName
+    value: 'OnlineShopping'
+  - name: appPoolName
+    value: 'OnlineShopping'  
+
+stages:
+- stage: Build
+  displayName: 'Build the DotNet Application'
+  jobs:
+  - job: Build
+    displayName: 'Build'
+    pool:
+      name: AzureMigratePool
+      demands:
+        - agent.name -equals AzureMod
+    steps:
+    - template: templates/DotNetBuild.yml
+      parameters:
+        buildConfiguration: ${{ parameters.buildConfiguration }}
+
+- stage: 'Deploy'
+  displayName: 'Deploy'
+  dependsOn: 'Build'
+  jobs:
+    - job: Deploy
+      displayName: 'Deploy to IIS'
+      pool: 
+       name: AzureMigratePool
+       demands:
+         - agent.name -equals AzureMod
+      steps:
+        - template: templates/DeploytoIIS.yml
+          parameters:
+            buildConfiguration: ${{ parameters.buildConfiguration }}
+            port: ${{ parameters.port }}

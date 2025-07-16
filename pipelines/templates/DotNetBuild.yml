@@ -1,0 +1,40 @@
+parameters:
+- name: buildConfiguration
+  type: string
+  default: 'Release'
+  
+steps:
+
+- checkout: self
+  clean: true  
+  
+- task: UseDotNet@2  
+  displayName: 'Install .NET Core SDK'
+  inputs:
+    version: '3.0.103'
+
+- task: NuGetToolInstaller@1
+  displayName: 'Install NuGet'
+
+- task: NuGetCommand@2
+  displayName: 'Restore NuGet packages'
+  inputs:
+    command: 'restore'
+    restoreSolution: 'AppModAzureMigrate/OnlineStore/*.sln'
+    feedsToUse: 'select'
+- task: DotNetCoreCLI@2
+  displayName: 'Build'
+  inputs:
+    command: 'build'
+    projects: '**/*.csproj'
+    arguments: '--configuration ${{ parameters.buildConfiguration }}'
+
+- task: DotNetCoreCLI@2
+  displayName: 'Pack Binaries'
+  inputs:
+    command: 'publish'
+    projects: '**/*.csproj'
+    arguments: '--configuration ${{ parameters.buildConfiguration }} --output $(Build.ArtifactStagingDirectory)'
+
+- publish: $(Build.ArtifactStagingDirectory)
+  artifact: WebApp
