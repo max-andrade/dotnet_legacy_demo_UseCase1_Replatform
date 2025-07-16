@@ -1,0 +1,79 @@
+pool:
+
+# Pipeline for Appcat assessment of application code and IIS
+
+# Uncomment the trigger below to enable CI on main branch
+# trigger:
+# - main
+
+# Agent pool to use for running jobs
+pool:
+    name: AzureMigratePool
+
+parameters:
+  # Name of the report to generate (SolutionReport or IISServerReport)
+  - name: "reportName"
+    displayName: "reportName"
+    type: "string"
+    default: "SolutionReport"
+    values:
+      - SolutionReport
+      - IISServerReport
+  # Format of the report (html, json, csv)
+  - name: formateOfReport
+    displayName: "Please select formate of Report"
+    type: string
+    default: "html"
+    values:
+      - "html"
+      - "json"
+      - "csv"
+  # Source for assessment (Solution or IISServer)
+  - name: "Source"
+    displayName: "Please select source of assessment"
+    type: "string"
+    default: "Solution"
+    values:
+      - "Solution"
+      - "IISServer"
+  # Target deployment location (AppService.Linux or AppService.Windows)
+  - name: "Target"
+    displayName: "Please input target location for deployment"
+    type: "string"
+    default: "AppService.Windows"    
+    values:
+      - "AppService.Linux"
+      - "AppService.Windows"
+  # Name of the IIS website (used if Source is IISServer)
+  - name: "websiteName"
+    displayName: "websiteName"
+    type: "string"
+    default: "OnlineShopping"
+
+
+# Stage to run code and IIS assessment using Appcat
+stages:
+  - stage: CodeAssessment
+    displayName: 'Code Assessment'
+    variables:
+      # Repository name and path variables
+      - name: "reponame"
+        value: "OnlineStore"
+      - name: "repopath"
+        value: "$(Agent.BuildDirectory)/s/$(reponame)"
+    jobs:
+      - job: CodeAssessmentJob
+        displayName: 'Code Assessment Job'
+        pool:
+          name: AzureMigratePool
+          demands:
+            - agent.name -equals AzureMod
+        steps:
+          # Use template to run code/IIS assessment with provided parameters
+          - template: templates/assessmentCodeandIIS.yml
+            parameters:
+              reportName: ${{ parameters.reportName }}
+              formateOfReport: ${{ parameters.formateOfReport }}
+              Source: ${{ parameters.Source }}
+              Target: ${{ parameters.Target }}
+              websiteName: ${{ parameters.websiteName }}
