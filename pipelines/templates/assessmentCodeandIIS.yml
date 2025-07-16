@@ -28,7 +28,7 @@ parameters:
   - name: "Target"
     displayName: "Please input target location for deployment"
     type: "string"
-    default: "AppService.Linux"    
+    default: "AppService.Windows"    
     values:
       - "AppService.Linux"
       - "AppService.Windows"
