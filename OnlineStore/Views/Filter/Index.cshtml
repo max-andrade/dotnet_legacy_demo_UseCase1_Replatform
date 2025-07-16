@@ -1,0 +1,98 @@
+﻿@model OnlineStore.Models.ViewModel.IndexViewModel
+
+@{
+    ViewData["Title"] = "Search";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h3 class="text-center">Filtered search</h3>
+<hr/>
+<form method="get">
+    <div class="row">
+        <div class="col-md-3">
+            <label>Search:</label><br/>
+            <input name="name" value="@Model.FilterViewModel.SelectedName" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label>Category:</label><br/>
+            <select name="category" asp-items="@Model.FilterViewModel.Categories" class="form-control"></select>
+        </div>
+        <div class="col-md-3">
+            <label>Lowest Range:</label><br/>
+            <input type="number" name="lowprice" value="@Model.FilterViewModel.LowPrice" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label>Highest Range:</label><br/>
+            <input type="number" name="upprice" value="@Model.FilterViewModel.UpPrice" class="form-control" />
+        </div>
+    </div>
+    <br />
+    <div class="text-right">
+        <input type="submit" value="Filter" class="btn btn-outline-info" />
+    </div>
+</form>
+<br />
+<br />
+<table class="table">
+    <tr>
+        <th>
+            <a asp-action="Index"
+               asp-route-sortOrder="@Model.SortViewModel.NameSort"
+               asp-route-name="@Model.FilterViewModel.SelectedName"
+               asp-route-category="@Model.FilterViewModel.SelectedCategory"
+               asp-route-lowprice="@Model.FilterViewModel.LowPrice"
+               asp-route-upprice="@Model.FilterViewModel.UpPrice"
+               asp-route-lowrate="@Model.FilterViewModel.LowRate">
+                Name
+            </a>
+        </th>
+        <th>
+            <a asp-action="Index"
+               asp-route-sortOrder="@Model.SortViewModel.CategorySort"
+               asp-route-name="@Model.FilterViewModel.SelectedName"
+               asp-route-category="@Model.FilterViewModel.SelectedCategory"
+               asp-route-lowprice="@Model.FilterViewModel.LowPrice"
+               asp-route-upprice="@Model.FilterViewModel.UpPrice"
+               asp-route-lowrate="@Model.FilterViewModel.LowRate">Category</a>
+        </th>
+        <th>
+            <a asp-action="Index"
+               asp-route-sortOrder="@Model.SortViewModel.PriceSort"
+               asp-route-name="@Model.FilterViewModel.SelectedName"
+               asp-route-category="@Model.FilterViewModel.SelectedCategory"
+               asp-route-lowprice="@Model.FilterViewModel.LowPrice"
+               asp-route-upprice="@Model.FilterViewModel.UpPrice"
+               asp-route-lowrate="@Model.FilterViewModel.LowRate">Price</a>
+        </th>
+    </tr>
+    @foreach (var i in Model.Products)
+    {
+        <tr><td><a href="/product/@i.Id">@i.Name</a></td><td>@i.Category.Name</td><td>@i.Price</td></tr>
+    }
+</table>
+@if (Model.PageViewModel.HasPreviousPage)
+{
+    <a asp-action="Index"
+       asp-route-page="@(Model.PageViewModel.PageNumber - 1)"
+       asp-route-name="@(Model.FilterViewModel.SelectedName)"
+       asp-route-category="@(Model.FilterViewModel.SelectedCategory)"
+       asp-route-sortorder="@(Model.SortViewModel.Current)"
+       class="btn  btn-outline-dark">
+        <i class="glyphicon glyphicon-chevron-left"></i>
+        &#60; Prev
+    </a>
+}
+@if (Model.PageViewModel.HasNextPage)
+{
+    <div class="text-right">
+        <a asp-action="Index"
+           asp-route-page="@(Model.PageViewModel.PageNumber + 1)"
+           asp-route-name="@(Model.FilterViewModel.SelectedName)"
+           asp-route-category="@(Model.FilterViewModel.SelectedCategory)"
+           asp-route-sortorder="@(Model.SortViewModel.Current)"
+           class="btn btn-outline-dark">
+            Next &#62;
+            <i class="glyphicon glyphicon-chevron-right"></i>
+        </a>
+    </div>
+}

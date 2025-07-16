@@ -1,0 +1,103 @@
+﻿@model OnlineStore.Models.ViewModel.AdminUsers
+@{
+    ViewData["Title"] = "Users";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<h3 class="text-center">Users</h3>
+<hr/>
+<div class="container">
+    <style>
+        .user-table {
+            margin-bottom: 40px;
+        }
+
+        .user-table th,
+        .user-table td {
+            vertical-align: middle;
+        }
+
+        .user-actions {
+            width: 500px; /* Adjust the width as needed */
+        }
+
+        .user-actions .btn {
+            margin-right: 5px;
+        }
+    </style>
+
+    <div class="user-table">
+        <h5>Administrators</h5>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var admin in Model.Admins)
+                {
+                    <tr>
+                        <td>@admin.Name @admin.Surname</td>
+                        <td class="user-actions">
+                            <a class="btn btn-info" href="/api/admin/user/@admin.Id?role=simpleuser&redirect=@Context.Request.Path">Simple user</a>
+                            
+                            <a class="btn btn-dark" href="/api/admin/user/@admin.Id?role=moderator&redirect=@Context.Request.Path">Moderator</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+<hr/>
+    <div class="user-table">
+        <h5>Moderators</h5>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var moderator in Model.Moderators)
+                {
+                    <tr>
+                        <td> @moderator.Name @moderator.Surname</td>
+                        <td class="user-actions">
+                            <a class="btn btn-info" href="/api/admin/user/@moderator.Id?role=simpleuser&redirect=@Context.Request.Path">Simple user</a>
+                          
+                            <a class="btn btn-dark" href="/api/admin/user/@moderator.Id?role=admin&redirect=@Context.Request.Path">Administrator</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+<hr/>
+    <div class="user-table">
+        <h5>Simple users</h5>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model.Users)
+                {
+                    <tr>
+                        <td>@user.Name @user.Surname </td>
+                        <td class="user-actions">
+                            <a class="btn btn-info" href="/api/admin/user/@user.Id?role=moderator&redirect=@Context.Request.Path">Moderator</a>
+                            
+                            <a class="btn btn-dark" href="/api/admin/user/@user.Id?role=admin&redirect=@Context.Request.Path">Administrator</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
