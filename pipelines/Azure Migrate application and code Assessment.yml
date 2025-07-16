@@ -1,5 +1,3 @@
-pool:
-
 # Pipeline for Appcat assessment of application code and IIS
 
 # Uncomment the trigger below to enable CI on main branch
