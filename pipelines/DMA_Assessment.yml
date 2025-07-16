@@ -1,56 +1,68 @@
 
+
+# Pipeline to run DMA (Data Migration Assistant) Assessment for SQL Server migration
+# Uncomment the trigger below to enable CI on main branch
 # trigger:
 # - main
 
 pool:
+    # Agent pool to use for running jobs
     name: AzureMigratePool
 
 parameters:
-- name: "AssessmentName"
-  displayName: "Please Enter the DMA AssessmentName"
-  type: "string"
-  default: "TestAssessment"
-- name: "AssessmentTargetPlatform"
-  displayName: "Please input target location for DB deployment"
-  type: "string"
-  default: "ManagedSqlServer"    
-  values:
-    - "ManagedSqlServer"
-    - "AzureSQLDatabase"
-  
-- name: "Server"
-  displayName: "Server"
-  type: "string"
-  default: "AppModVM01\\SQLEXPRESS"    
-- name: "Catalog"
-  displayName: "Catalog"
-  type: "string"
-  default: "OnlineStoreDB"    
-- name: "AssessmentResultJson"
-  displayName: "AssessmentResultJson"
-  type: "string"
-  default: "AssessmentReport"
+  # Name for the DMA assessment
+  - name: "AssessmentName"
+    displayName: "Please Enter the DMA AssessmentName"
+    type: "string"
+    default: "TestAssessment"
+  # Target platform for assessment (ManagedSqlServer or AzureSQLDatabase)
+  - name: "AssessmentTargetPlatform"
+    displayName: "Please input target location for DB deployment"
+    type: "string"
+    default: "ManagedSqlServer"    
+    values:
+      - "ManagedSqlServer"
+      - "AzureSQLDatabase"
+  # SQL Server instance to assess
+  - name: "Server"
+    displayName: "Server"
+    type: "string"
+    default: "AppModVM01\\SQLEXPRESS"    
+  # Database name (catalog)
+  - name: "Catalog"
+    displayName: "Catalog"
+    type: "string"
+    default: "OnlineStoreDB"    
+  # Output file name for assessment results
+  - name: "AssessmentResultJson"
+    displayName: "AssessmentResultJson"
+    type: "string"
+    default: "AssessmentReport"
 
+
+# Stage to run DMA assessment
 stages:
 - stage: DMAAssessment
   displayName: 'DMA Assessment'
   variables:
-  - name: "reponame"
-    value: "OnlineStore"
-  - name: "repopath"
-    value: "$(Agent.BuildDirectory)/s/$(reponame)"
+    # Repository name and path variables
+    - name: "reponame"
+      value: "OnlineStore"
+    - name: "repopath"
+      value: "$(Agent.BuildDirectory)/s/$(reponame)"
   jobs:
-  - job: DMAAssessmentJob
-    displayName: 'DMA Assessment Job'
-    pool:
-      name: AzureMigratePool
-      demands:
-        - agent.name -equals AzureMod
-    steps:
-    - template: templates/DBAssessment.yml
-      parameters:
-        AssessmentName: ${{ parameters.AssessmentName }}
-        AssessmentTargetPlatform: ${{ parameters.AssessmentTargetPlatform }}
-        Server: ${{ parameters.Server }}
-        Catalog: ${{ parameters.Catalog }}
-        AssessmentResultJson: ${{ parameters.AssessmentResultJson }}
+    - job: DMAAssessmentJob
+      displayName: 'DMA Assessment Job'
+      pool:
+        name: AzureMigratePool
+        demands:
+          - agent.name -equals AzureMod
+      steps:
+        # Use template to run DMA assessment with provided parameters
+        - template: templates/DBAssessment.yml
+          parameters:
+            AssessmentName: ${{ parameters.AssessmentName }}
+            AssessmentTargetPlatform: ${{ parameters.AssessmentTargetPlatform }}
+            Server: ${{ parameters.Server }}
+            Catalog: ${{ parameters.Catalog }}
+            AssessmentResultJson: ${{ parameters.AssessmentResultJson }}

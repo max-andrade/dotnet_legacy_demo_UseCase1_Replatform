@@ -1,40 +1,49 @@
 parameters:
-- name: buildConfiguration
-  type: string
-  default: 'Release'
-  
+  # Build configuration (Release/Debug)
+  - name: buildConfiguration
+    type: string
+    default: 'Release'
+
+# Steps to build and package the .NET application
 steps:
+  # Checkout the repository
+  - checkout: self
+    clean: true  
 
-- checkout: self
-  clean: true  
-  
-- task: UseDotNet@2  
-  displayName: 'Install .NET Core SDK'
-  inputs:
-    version: '3.0.103'
+  # Install the required .NET Core SDK
+  - task: UseDotNet@2  
+    displayName: 'Install .NET Core SDK'
+    inputs:
+      version: '3.0.103'
 
-- task: NuGetToolInstaller@1
-  displayName: 'Install NuGet'
+  # Install NuGet tool
+  - task: NuGetToolInstaller@1
+    displayName: 'Install NuGet'
 
-- task: NuGetCommand@2
-  displayName: 'Restore NuGet packages'
-  inputs:
-    command: 'restore'
-    restoreSolution: 'AppModAzureMigrate/OnlineStore/*.sln'
-    feedsToUse: 'select'
-- task: DotNetCoreCLI@2
-  displayName: 'Build'
-  inputs:
-    command: 'build'
-    projects: '**/*.csproj'
-    arguments: '--configuration ${{ parameters.buildConfiguration }}'
+  # Restore NuGet packages for the solution
+  - task: NuGetCommand@2
+    displayName: 'Restore NuGet packages'
+    inputs:
+      command: 'restore'
+      restoreSolution: 'AppModAzureMigrate/OnlineStore/*.sln'
+      feedsToUse: 'select'
 
-- task: DotNetCoreCLI@2
-  displayName: 'Pack Binaries'
-  inputs:
-    command: 'publish'
-    projects: '**/*.csproj'
-    arguments: '--configuration ${{ parameters.buildConfiguration }} --output $(Build.ArtifactStagingDirectory)'
+  # Build the .NET projects
+  - task: DotNetCoreCLI@2
+    displayName: 'Build'
+    inputs:
+      command: 'build'
+      projects: '**/*.csproj'
+      arguments: '--configuration ${{ parameters.buildConfiguration }}'
 
-- publish: $(Build.ArtifactStagingDirectory)
-  artifact: WebApp
+  # Publish the build output to the artifact staging directory
+  - task: DotNetCoreCLI@2
+    displayName: 'Pack Binaries'
+    inputs:
+      command: 'publish'
+      projects: '**/*.csproj'
+      arguments: '--configuration ${{ parameters.buildConfiguration }} --output $(Build.ArtifactStagingDirectory)'
+
+  # Publish the artifact for deployment
+  - publish: $(Build.ArtifactStagingDirectory)
+    artifact: WebApp
