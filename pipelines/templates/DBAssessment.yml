@@ -1,0 +1,32 @@
+parameters:
+- name: "AssessmentName"
+  displayName: "Please Enter the DMA AssessmentName"
+  type: "string"
+  default: "TestAssessment"
+- name: "AssessmentTargetPlatform"
+  displayName: "Please input target location for DB deployment"
+  type: "string"
+  default: "ManagedSqlServer"    
+  values:
+    - "ManagedSqlServer"
+    - "AzureSQLDatabase"
+  
+- name: "Server"
+  displayName: "Server"
+  type: "string"
+  default: "AzureMod"    
+- name: "Catalog"
+  displayName: "Catalog"
+  type: "string"
+  default: "OnlineStore"    
+- name: "AssessmentResultJson"
+  displayName: "AssessmentResultJson"
+  type: "string"
+  default: "AssessmentReport"
+steps:
+- checkout: self
+  clean: true  
+- task: CmdLine@2
+  displayName: "DMA Assessment"
+  inputs:
+    script: 'cd "C:\Program Files\Microsoft Data Migration Assistant" && DmaCmd.exe /AssessmentName="${{ parameters.AssessmentName }}" /AssessmentDatabases="Server=${{ parameters.Server }};Initial Catalog=${{ parameters.Catalog }};Integrated Security=true" /AssessmentTargetPlatform="${{ parameters.AssessmentTargetPlatform }}" /AssessmentEvaluateCompatibilityIssues /AssessmentEvaluateFeatureParity /AssessmentOverwriteResult /AssessmentResultJson="$(Agent.BuildDirectory)/${{ parameters.AssessmentResultJson }}$(Build.BuildNumber).html"'  

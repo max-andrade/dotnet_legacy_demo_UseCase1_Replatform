@@ -1,0 +1,56 @@
+
+# trigger:
+# - main
+
+pool:
+    name: AzureMigratePool
+
+parameters:
+- name: "AssessmentName"
+  displayName: "Please Enter the DMA AssessmentName"
+  type: "string"
+  default: "TestAssessment"
+- name: "AssessmentTargetPlatform"
+  displayName: "Please input target location for DB deployment"
+  type: "string"
+  default: "ManagedSqlServer"    
+  values:
+    - "ManagedSqlServer"
+    - "AzureSQLDatabase"
+  
+- name: "Server"
+  displayName: "Server"
+  type: "string"
+  default: "AppModVM01\\SQLEXPRESS"    
+- name: "Catalog"
+  displayName: "Catalog"
+  type: "string"
+  default: "OnlineStoreDB"    
+- name: "AssessmentResultJson"
+  displayName: "AssessmentResultJson"
+  type: "string"
+  default: "AssessmentReport"
+
+stages:
+- stage: DMAAssessment
+  displayName: 'DMA Assessment'
+  variables:
+  - name: "reponame"
+    value: "OnlineStore"
+  - name: "repopath"
+    value: "$(Agent.BuildDirectory)/s/$(reponame)"
+  jobs:
+  - job: DMAAssessmentJob
+    displayName: 'DMA Assessment Job'
+    pool:
+      name: AzureMigratePool
+      demands:
+        - agent.name -equals AzureMod
+    steps:
+    - template: templates/DBAssessment.yml
+      parameters:
+        AssessmentName: ${{ parameters.AssessmentName }}
+        AssessmentTargetPlatform: ${{ parameters.AssessmentTargetPlatform }}
+        Server: ${{ parameters.Server }}
+        Catalog: ${{ parameters.Catalog }}
+        AssessmentResultJson: ${{ parameters.AssessmentResultJson }}
