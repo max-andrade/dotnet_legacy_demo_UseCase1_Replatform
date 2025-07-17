@@ -93,15 +93,6 @@ steps:
         Write-Error "❌ Unsupported source type: ${{ parameters.Source }}"
         exit 1
       }
-
-# Optionally publish report as artifact
-- task: PublishBuildArtifacts@1
-  displayName: "Publish AppCAT Report"
-  inputs:
-    PathtoPublish: "$(Agent.BuildDirectory)\AppCatReport"
-    ArtifactName: "AppCATReport"
-    publishLocation: "Container"
-
       
 
 
