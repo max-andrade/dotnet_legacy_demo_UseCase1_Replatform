@@ -59,7 +59,7 @@ steps:
       New-Item -ItemType Directory -Force -Path $outputDir
       
 
-      $projectPath = "$(Build.SourcesDirectory)\OnlineStore"
+      $projectPath = "$(Build.SourcesDirectory)\OnlineStore\OnlineStore.csproj"
       $source ="${{ parameters.Source }}"
       $format = "${{ parameters.formateOfReport }}"
       $websiteName = "${{ parameters.websiteName }}"
@@ -69,6 +69,16 @@ steps:
       Write-Output "WebsiteName: $websiteName"
       Write-Output "ProjectPath: $projectPath"
       write-Output "toolPath: $toolPath"
+
+      if (-Not (Test-Path $toolPath)) {
+        Write-Error "❌ dotnet-appcat tool not found at $toolPath"
+        exit 1
+      }
+
+      if (-Not (Test-Path $projectPath)) {
+        Write-Error "❌ Project path does not exist: $projectPath"
+        exit 1
+      }
 
       if ($source -eq "Solution") {
           Write-Output "Running dotnet-appcat analysis for Solution..."
