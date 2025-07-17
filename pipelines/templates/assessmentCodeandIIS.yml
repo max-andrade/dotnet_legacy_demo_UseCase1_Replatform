@@ -54,11 +54,12 @@ steps:
   inputs:
     targetType: 'inline'
     script: |
-      $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
-      $outputDir = "$(Agent.BuildDirectory)\AppCatReport"
+      $toolPath = "$env:USERPROFILE/.dotnet/tools/appcat.exe"
+      $outputDir = "$(Build.SourcesDirectory)/AppCatReport"
       New-Item -ItemType Directory -Force -Path $outputDir
+      
 
-      $projectPath = "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj"
+      $projectPath = "$(Build.SourcesDirectory)/OnlineStore"
       $source ="${{ parameters.Source }}"
       $format = "${{ parameters.formateOfReport }}"
       $websiteName = "${{ parameters.websiteName }}"
