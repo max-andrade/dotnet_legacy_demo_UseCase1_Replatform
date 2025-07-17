@@ -52,10 +52,12 @@ steps:
             }
 - task: PowerShell@2
   displayName: "Running Code Analysis for ${{ parameters.Source }}"
+  env:
+    DOTNET_APPCAT_TELEMETRY_OPTOUT: '1'   
   inputs:
     targetType: 'inline'
     script: |
-      $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
+      $toolPath = "$env:USERPROFILE\.dotnet\tools\dotnet-appcat.exe"
       $outputDir = "$(Agent.BuildDirectory)\AppCatReport"
       New-Item -ItemType Directory -Force -Path $outputDir
 
@@ -64,13 +66,15 @@ steps:
         & "$toolPath" analyze `
           --input "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" `
           --output "$outputDir" `
-          --output-format "${{ parameters.formateOfReport }}"
+          --output-format "${{ parameters.formateOfReport }}" `
+          --non-interactive
       } elseif ("${{ parameters.Source }}" -eq "IISServer") {
         Write-Output "Running dotnet-appcat analysis for IISServer..."
         & "$toolPath" analyze `
           --input "${{ parameters.websiteName }}" `
           --output "$outputDir" `
-          --output-format "${{ parameters.formateOfReport }}"
+          --output-format "${{ parameters.formateOfReport }}" `
+          --non-interactive
       } else {
         Write-Error "Unsupported source type: ${{ parameters.Source }}"
         exit 1
