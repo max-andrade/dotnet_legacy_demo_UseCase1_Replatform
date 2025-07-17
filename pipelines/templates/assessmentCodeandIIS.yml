@@ -51,7 +51,7 @@ steps:
                 Write-Output "dotnet-appcat has been installed successfully."
             }
 - task: PowerShell@2
-  displayName: "Running Code Analysis for ${{ parameters.Source }}"
+  displayName: "Running Code Analysis"
   inputs:
     targetType: 'inline'
     script: |
@@ -63,34 +63,29 @@ steps:
       New-Item -ItemType Directory -Force -Path $outputDir
 
       $projectPath = "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj"
-      Write-Output "Project path for analysis: $projectPath"
+      $source = "$(Source)"
+      $format = "$(formateOfReport)"
+      $websiteName = "$(websiteName)"
 
-      if ("${{ parameters.Source }}" -eq "Solution") {
+      Write-Output "Source: $source"
+      Write-Output "Format: $format"
+      Write-Output "WebsiteName: $websiteName"
+
+      if ($source -eq "Solution") {
         Write-Output "Running dotnet-appcat analysis for Solution..."
         & "$toolPath" analyze `
           --input "$projectPath" `
           --output "$outputDir" `
-          --output-format "${{ parameters.formateOfReport }}" `
+          --output-format "$format" `
           --non-interactive
-      } elseif ("${{ parameters.Source }}" -eq "IISServer") {
+      } elseif ($source -eq "IISServer") {
         Write-Output "Running dotnet-appcat analysis for IISServer..."
         & "$toolPath" analyze `
-          --input "${{ parameters.websiteName }}" `
+          --input "$websiteName" `
           --output "$outputDir" `
-          --output-format "${{ parameters.formateOfReport }}" `
+          --output-format "$format" `
           --non-interactive
       } else {
-        Write-Error "Unsupported source type: ${{ parameters.Source }}"
+        Write-Error "Unsupported source type: $source"
         exit 1
       }
-
-      
-
-
-
-
-
-
-
-
-
