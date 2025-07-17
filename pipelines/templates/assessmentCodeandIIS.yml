@@ -71,7 +71,7 @@ steps:
       if ($source -eq "Solution") {
           Write-Output "Running dotnet-appcat analysis for Solution..."
           & "$toolPath" analyze `
-              --input C:\AzureAgent\_work\30\s\OnlineStore `
+              --input $projectPath `
               --output $outputDir `
               --output-format $format `
               --overwrite `
@@ -92,5 +92,5 @@ steps:
     SOURCE: ${{ parameters.Source }}
     FORMAT: ${{ parameters.formateOfReport }}
     WEBSITENAME: ${{ parameters.websiteName }}
-    PROJECT_PATH: '$(Build.SourcesDirectory)\s\OnlineStore'
+    PROJECT_PATH: '$(Build.SourcesDirectory)\OnlineStore'
 
