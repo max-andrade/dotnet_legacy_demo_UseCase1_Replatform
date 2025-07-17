@@ -56,6 +56,7 @@ steps:
     script: |
       $env:DOTNET_APPCAT_NONINTERACTIVE = "true"
       $env:DOTNET_APPCAT_TELEMETRY_OPTOUT = "true"
+      $env:SPECTRE_CONSOLE_DISABLE = "true"
 
       $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
       $outputDir = "$env:BUILD_ARTIFACTSTAGINGDIRECTORY\AppCatReport"
@@ -76,14 +77,14 @@ steps:
           & "$toolPath" analyze `
               --input "$projectPath" `
               --output "$outputDir" `
-              --output-format "json" `
+              --output-format "$format" `
               --overwrite
       } elseif ($source -eq "IISServer") {
           Write-Output "Running dotnet-appcat analysis for IISServer..."
           & "$toolPath" analyze `
               --input "$websiteName" `
               --output "$outputDir" `
-              --output-format "json" `
+              --output-format "$format" `
               --overwrite
       } else {
           Write-Error "Unsupported source type: $source"
@@ -94,4 +95,7 @@ steps:
     FORMAT: ${{ parameters.formateOfReport }}
     WEBSITENAME: ${{ parameters.websiteName }}
     PROJECT_PATH: '$(Build.SourcesDirectory)\OnlineStore'
+    DOTNET_APPCAT_NONINTERACTIVE: "true"
+    DOTNET_APPCAT_TELEMETRY_OPTOUT: "true"
+    SPECTRE_CONSOLE_DISABLE: "true"
 
