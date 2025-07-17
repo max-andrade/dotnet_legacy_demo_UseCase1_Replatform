@@ -56,7 +56,8 @@ steps:
     targetType: 'inline'
     script: |
       $env:DOTNET_APPCAT_NONINTERACTIVE = "true"
-      
+      $env:DOTNET_APPCAT_TELEMETRY_OPTOUT = "true"
+
       $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
       $outputDir = "$(Agent.BuildDirectory)\AppCatReport"
       New-Item -ItemType Directory -Force -Path $outputDir
@@ -69,17 +70,20 @@ steps:
         & "$toolPath" analyze `
           --input "$projectPath" `
           --output "$outputDir" `
-          --output-format "${{ parameters.formateOfReport }}"
+          --output-format "${{ parameters.formateOfReport }}" `
+          --non-interactive
       } elseif ("${{ parameters.Source }}" -eq "IISServer") {
         Write-Output "Running dotnet-appcat analysis for IISServer..."
         & "$toolPath" analyze `
           --input "${{ parameters.websiteName }}" `
           --output "$outputDir" `
-          --output-format "${{ parameters.formateOfReport }}"
+          --output-format "${{ parameters.formateOfReport }}" `
+          --non-interactive
       } else {
         Write-Error "Unsupported source type: ${{ parameters.Source }}"
         exit 1
       }
+
 
 
 
