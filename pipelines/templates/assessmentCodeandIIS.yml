@@ -11,7 +11,7 @@ parameters:
   - name: formateOfReport
     displayName: "Please select formate of Report"
     type: string
-    default: "html"
+    default: "json"
     values:
       - "html"
       - "json"
