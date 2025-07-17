@@ -64,13 +64,26 @@ steps:
     inputs:
       targetType: 'inline'
       script: |
+        $outputPath = "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)"
+
         if ("${{ parameters.Source }}" -eq "Solution") {
           Write-Output "Running appcat analysis for Solution source..."
-          appcat analyze "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" -s "${{ parameters.Source }}" -t "${{ parameters.Target }}" --non-interactive
+          appcat analyze `
+            --input "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" `
+            --output "$outputPath" `
+            --output-format "${{ parameters.formateOfReport }}" `
+            --source "${{ parameters.Source }}" `
+            --target "${{ parameters.Target }}" `
+            --non-interactive
         } elseif ("${{ parameters.Source }}" -eq "IISServer") {
           Write-Output "Running appcat analysis for IISServer source..."
-          #appcat analyze "${{ parameters.websiteName }}" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --source "${{ parameters.Source }}" --target "${{ parameters.Target }}" --non-interactive
-          appcat analyze "${{ parameters.websiteName }}" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" --source "${{ parameters.Source }}" --target "${{ parameters.Target }}" --non-interactive
+          appcat analyze `
+            --input "${{ parameters.websiteName }}" `
+            --output "$outputPath" `
+            --output-format "${{ parameters.formateOfReport }}" `
+            --source "${{ parameters.Source }}" `
+            --target "${{ parameters.Target }}" `
+            --non-interactive
         } else {
           Write-Output "Unsupported source type: ${{ parameters.Source }}"
         }
