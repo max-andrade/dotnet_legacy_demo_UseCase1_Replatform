@@ -66,7 +66,7 @@ steps:
           --input "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" `
           --output "$outputDir" `
           --output-format "${{ parameters.formateOfReport }}" `
-          --source "${{ parameters.Source }}" `
+          --source "dotnet" `
           --target "${{ parameters.Target }}"
       } elseif ("${{ parameters.Source }}" -eq "IISServer") {
         Write-Output "Running appcat analysis for IISServer source..."
@@ -74,9 +74,11 @@ steps:
           --input "${{ parameters.websiteName }}" `
           --output "$outputDir" `
           --output-format "${{ parameters.formateOfReport }}" `
-          --source "${{ parameters.Source }}" `
+          --source "IISServer" `
           --target "${{ parameters.Target }}"
       } else {
-        Write-Output "Unsupported source type: ${{ parameters.Source }}"
+        Write-Error "Unsupported source type: ${{ parameters.Source }}"
+        exit 1
       }
+
 
