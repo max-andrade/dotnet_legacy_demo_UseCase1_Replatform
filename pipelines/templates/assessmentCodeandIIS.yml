@@ -63,9 +63,9 @@ steps:
       New-Item -ItemType Directory -Force -Path $outputDir
 
       $projectPath = "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj"
-      $source = "$(Source)"
-      $format = "$(formateOfReport)"
-      $websiteName = "$(websiteName)"
+      $source = $env:SOURCE
+      $format = $env:FORMAT
+      $websiteName = $env:WEBSITENAME
 
       Write-Output "Source: $source"
       Write-Output "Format: $format"
@@ -89,3 +89,7 @@ steps:
         Write-Error "Unsupported source type: $source"
         exit 1
       }
+  env:
+    SOURCE: ${{ parameters.Source }}
+    FORMAT: ${{ parameters.formateOfReport }}
+    WEBSITENAME: ${{ parameters.websiteName }}
