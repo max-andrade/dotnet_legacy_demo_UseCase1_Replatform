@@ -55,15 +55,29 @@ steps:
   inputs:
     targetType: 'inline'
     script: |
-            # Add global dotnet tools path
-            $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
+      $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
+      
+      $outputDir = "$(Agent.BuildDirectory)\AppCatReport"
+      New-Item -ItemType Directory -Force -Path $outputDir
 
-            if ("${{ parameters.Source }}" -eq "Solution") {
-              Write-Output "Running appcat analysis for Solution source..."
-              appcat analyze "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" -s "${{ parameters.Source }}" -t "${{ parameters.Target }}" --non-interactive
-            } elseif ("${{ parameters.Source }}" -eq "IISServer") {
-              Write-Output "Running appcat analysis for IISServer source..."
-              appcat analyze "${{ parameters.websiteName }}" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" --source "${{ parameters.Source }}" --target "${{ parameters.Target }}" --non-interactive
-            } else {
-              Write-Output "Unsupported source type: ${{ parameters.Source }}"
-            }
+      if ("${{ parameters.Source }}" -eq "Solution") {
+        Write-Output "Running appcat analysis for Solution source..."
+        appcat analyze `
+          --input "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" `
+          --output "$outputDir" `
+          --output-format "${{ parameters.formateOfReport }}" `
+          --source "${{ parameters.Source }}" `
+          --target "${{ parameters.Target }}" `
+          --non-interactive
+      } elseif ("${{ parameters.Source }}" -eq "IISServer") {
+        Write-Output "Running appcat analysis for IISServer source..."
+        appcat analyze `
+          --input "${{ parameters.websiteName }}" `
+          --output "$outputDir" `
+          --output-format "${{ parameters.formateOfReport }}" `
+          --source "${{ parameters.Source }}" `
+          --target "${{ parameters.Target }}" `
+          --non-interactive
+      } else {
+        Write-Output "Unsupported source type: ${{ parameters.Source }}"
+      }
