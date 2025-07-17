@@ -55,7 +55,7 @@ steps:
   inputs:
     targetType: 'inline'
     script: |
-      $toolPath = "$env:USERPROFILE\.dotnet\tools\dotnet-appcat.exe"
+      $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
       $outputDir = "$(Agent.BuildDirectory)\AppCatReport"
       New-Item -ItemType Directory -Force -Path $outputDir
 
