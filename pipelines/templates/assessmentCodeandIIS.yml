@@ -86,7 +86,8 @@ steps:
 
             if ($source -eq "Solution") {
                 Write-Output "Running dotnet-appcat analysis for Solution..."
-                & $toolPath "analyze" `"--input" "$projectPath" `"--output" "$outputDir" `"--output-format" "$format" `"--overwrite" `"--non-interactive"}
+                & $toolPath "analyze" `"--input" "$projectPath" `"--output" "$outputDir" `"--output-format" "$format" `"--overwrite" `"--non-interactive"
+            }
             elseif ($source -eq "IISServer") {
                 Write-Output "Running dotnet-appcat analysis for IISServer..."
                 & $toolPath "analyze" `
