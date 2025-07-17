@@ -58,10 +58,10 @@ steps:
       $outputDir = "$(Agent.BuildDirectory)\AppCatReport"
       New-Item -ItemType Directory -Force -Path $outputDir
 
-      $projectPath = "$env:PROJECT_PATH"
-      $source = "$env:SOURCE"
-      $format = "$env:FORMAT"
-      $websiteName = "$env:WEBSITENAME"
+      $projectPath = "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj"
+      $source ="${{ parameters.Source }}"
+      $format = "${{ parameters.formateOfReport }}"
+      $websiteName = "${{ parameters.websiteName }}"
 
       Write-Output "Source: $source"
       Write-Output "Format: $format"
@@ -88,9 +88,3 @@ steps:
           Write-Error "Unsupported source type: $source"
           exit 1
       }
-  env:
-    SOURCE: ${{ parameters.Source }}
-    FORMAT: ${{ parameters.formateOfReport }}
-    WEBSITENAME: ${{ parameters.websiteName }}
-    PROJECT_PATH: '$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj'
-
