@@ -73,22 +73,20 @@ steps:
       Write-Output "ProjectPath: $projectPath"
 
       if ($source -eq "Solution") {
-        Write-Output "Running dotnet-appcat analysis for Solution..."
-        & appcat analyze `
-          --input "$projectPath" `
-          --output "$outputDir" `
-          --output-format "$format" `
-          --non-interactive
+          Write-Output "Running dotnet-appcat analysis for Solution..."
+          & appcat analyze `
+              --input "$projectPath" `
+              --output "$outputDir" `
+              --output-format "$format"
       } elseif ($source -eq "IISServer") {
-        Write-Output "Running dotnet-appcat analysis for IISServer..."
-        & appcat analyze `
-          --input "$websiteName" `
-          --output "$outputDir" `
-          --output-format "$format" `
-          --non-interactive
+          Write-Output "Running dotnet-appcat analysis for IISServer..."
+          & appcat analyze `
+              --input "$websiteName" `
+              --output "$outputDir" `
+              --output-format "$format"
       } else {
-        Write-Error "Unsupported source type: $source"
-        exit 1
+          Write-Error "Unsupported source type: $source"
+          exit 1
       }
   env:
     SOURCE: ${{ parameters.Source }}
