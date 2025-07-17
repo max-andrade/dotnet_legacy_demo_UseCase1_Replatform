@@ -67,6 +67,7 @@ steps:
       Write-Output "Format: $format"
       Write-Output "WebsiteName: $websiteName"
       Write-Output "ProjectPath: $projectPath"
+      write-Output "toolPath: $toolPath"
 
       if ($source -eq "Solution") {
           Write-Output "Running dotnet-appcat analysis for Solution..."
