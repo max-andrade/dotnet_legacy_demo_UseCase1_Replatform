@@ -50,6 +50,8 @@ steps:
         # Check if dotnet-appcat is installed
         $toolInstalled = dotnet tool list -g | Select-String -Pattern 'dotnet-appcat'
         if ($toolInstalled) {
+            Write-Output "dotnet-appcat is already installed. Updating to latest version..."
+            dotnet tool update -g dotnet-appcat
             Write-Output "dotnet-appcat is already installed. Skipping installation."
         } else {
             Write-Output "Installing dotnet-appcat..."
