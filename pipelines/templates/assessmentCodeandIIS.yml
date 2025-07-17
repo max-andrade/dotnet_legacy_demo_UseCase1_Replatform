@@ -55,7 +55,7 @@ steps:
     targetType: 'inline'
     script: |
       $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
-      $outputDir = "$env:BUILD_ARTIFACTSTAGINGDIRECTORY\AppCatReport"
+      $outputDir = "$(Agent.BuildDirectory)\AppCatReport"
       New-Item -ItemType Directory -Force -Path $outputDir
 
       $projectPath = "$env:PROJECT_PATH"
@@ -90,7 +90,7 @@ steps:
     SOURCE: ${{ parameters.Source }}
     FORMAT: ${{ parameters.formateOfReport }}
     WEBSITENAME: ${{ parameters.websiteName }}
-    PROJECT_PATH: '$(Build.SourcesDirectory)\OnlineStore'
+    PROJECT_PATH: '$(Agent.BuildDirectory)\s\OnlineStore'
     DOTNET_APPCAT_NONINTERACTIVE: "true"
     DOTNET_APPCAT_TELEMETRY_OPTOUT: "true"
     SPECTRE_CONSOLE_DISABLE: "true"  
