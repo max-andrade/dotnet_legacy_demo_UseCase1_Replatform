@@ -66,21 +66,25 @@ steps:
         $outputPath = "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)"
 
         if ("${{ parameters.Source }}" -eq "Solution") {
+          $sourceTech = "dotnet"
           Write-Output "Running appcat analysis for Solution source..."
           appcat analyze -i "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" `
             -o "$outputPath" `
             --output-format "${{ parameters.formateOfReport }}" `
-            -s "${{ parameters.Source }}" `
+            -s "$sourceTech" `
             -t "${{ parameters.Target }}"
         } elseif ("${{ parameters.Source }}" -eq "IISServer") {
+          $sourceTech = "iis"
           Write-Output "Running appcat analysis for IISServer source..."
           appcat analyze -i "${{ parameters.websiteName }}" `
             -o "$outputPath" `
             --output-format "${{ parameters.formateOfReport }}" `
-            -s "${{ parameters.Source }}" `
+            -s "$sourceTech" `
             -t "${{ parameters.Target }}"
         } else {
           Write-Output "Unsupported source type: ${{ parameters.Source }}"
+          exit 1
         }
+
 
 
