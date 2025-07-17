@@ -50,49 +50,40 @@ steps:
                 dotnet tool install -g dotnet-appcat
                 Write-Output "dotnet-appcat has been installed successfully."
             }
-# Set environment variable to disable telemetry prompts
-- script: |
-    [System.Environment]::SetEnvironmentVariable("DOTNET_APPCAT_TELEMETRY_OPTOUT", "1", [System.EnvironmentVariableTarget]::Process)
-  displayName: "Disable AppCAT Telemetry Prompt"
-
-# Run AppCAT analysis
 - task: PowerShell@2
-  displayName: "Run AppCAT Analysis for ${{ parameters.Source }}"
+  displayName: "Running Code Analysis for ${{ parameters.Source }}"
   inputs:
     targetType: 'inline'
     script: |
+      $env:DOTNET_APPCAT_NONINTERACTIVE = "true"
+      $env:DOTNET_APPCAT_TELEMETRY_OPTOUT = "true"
+
       $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
       $outputDir = "$(Agent.BuildDirectory)\AppCatReport"
-      New-Item -ItemType Directory -Force -Path $outputDir | Out-Null
+      New-Item -ItemType Directory -Force -Path $outputDir
+
+      $projectPath = "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj"
+      Write-Output "Project path for analysis: $projectPath"
 
       if ("${{ parameters.Source }}" -eq "Solution") {
-        $projectPath = "$(Agent.BuildDirectory)\s\AppModAzureMigrate\OnlineStore\OnlineStore.csproj"
-        Write-Output "Project path for analysis: $projectPath"
-
-        if (-not (Test-Path $projectPath)) {
-          Write-Error "❌ Project path not found: $projectPath"
-          exit 1
-        }
-
-        Write-Output "🚀 Running dotnet-appcat analysis for Solution..."
+        Write-Output "Running dotnet-appcat analysis for Solution..."
         & "$toolPath" analyze `
-          --input "`"$projectPath`"" `
+          --input "$projectPath" `
           --output "$outputDir" `
           --output-format "${{ parameters.formateOfReport }}" `
           --non-interactive
-      }
-      elseif ("${{ parameters.Source }}" -eq "IISServer") {
-        Write-Output "🚀 Running dotnet-appcat analysis for IIS Server..."
+      } elseif ("${{ parameters.Source }}" -eq "IISServer") {
+        Write-Output "Running dotnet-appcat analysis for IISServer..."
         & "$toolPath" analyze `
           --input "${{ parameters.websiteName }}" `
           --output "$outputDir" `
           --output-format "${{ parameters.formateOfReport }}" `
           --non-interactive
-      }
-      else {
-        Write-Error "❌ Unsupported source type: ${{ parameters.Source }}"
+      } else {
+        Write-Error "Unsupported source type: ${{ parameters.Source }}"
         exit 1
       }
+
       
 
 
