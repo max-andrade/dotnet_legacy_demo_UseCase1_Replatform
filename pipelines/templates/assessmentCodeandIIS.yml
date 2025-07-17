@@ -1,92 +1,69 @@
 parameters:
-  # Name of the report to generate (SolutionReport or IISServerReport)
-  - name: "reportName"
-    displayName: "reportName"
-    type: "string"
-    default: "SolutionReport"
-    values:
-      - SolutionReport
-      - IISServerReport
-  # Format of the report (html, json, csv)
-  - name: formateOfReport
-    displayName: "Please select formate of Report"
-    type: string
-    default: "json"
-    values:
-      - "json"
-      - "yaml"
-  # Source for assessment (Solution or IISServer)
-  - name: "Source"
-    displayName: "Please select source of assessment"
-    type: "string"
-    default: "Solution"
-    values:
-      - "Solution"
-      - "IISServer"
-  # Target deployment location (AppService.Linux or AppService.Windows)
-  - name: "Target"
-    displayName: "Please input target location for deployment"
-    type: "string"
-    default: "AppService.Windows"    
-    values:
-      - "AppService.Linux"
-      - "AppService.Windows"
-  # Name of the IIS website (used if Source is IISServer)
-  - name: "websiteName"
-    displayName: "websiteName"
-    type: "string"
-    default: "OnlineShopping"
+- name: "reportName"
+  displayName: "reportName"
+  type: "string"
+  default: "SolutionReport"
+  values:
+    - SolutionReport
+    - IISServerReport
+- name: formateOfReport
+  displayName: "Please select formate of Report"
+  type: string
+  default: "html"
+  values:
+    - "html"
+    - "json"
+    - "csv"
+- name: "Source"
+  displayName: "Please select source of assessment"
+  type: "string"
+  default: "Solution"
+  values:
+    - "Solution"
+    - "IISServer"
+- name: "Target"
+  displayName: "Please input target location for deployment"
+  type: "string"
+  default: "AppService.Linux"    
+  values:
+    - "AppService.Linux"
+    - "AppService.Windows"
+- name: "websiteName"
+  displayName: "websiteName"
+  type: "string"
+  default: "OnlineShopping"
 steps:
-  # Checkout the repository
-  - checkout: self
-    clean: true  
+- checkout: self
+  clean: true  
+- task: PowerShell@2
+  displayName: "Check and Install dotnet-appcat"
+  inputs:
+    targetType: 'inline'
+    script: |
+            # Check if dotnet-appcat is installed
+            $toolInstalled = dotnet tool list -g | Select-String -Pattern 'dotnet-appcat'
+  
+            if ($toolInstalled) {
+                Write-Output "dotnet-appcat is already installed. Skipping installation."
+            } else {
+                Write-Output "Installing dotnet-appcat..."
+                dotnet tool install -g dotnet-appcat
+                Write-Output "dotnet-appcat has been installed successfully."
+            }
+- task: PowerShell@2
+  displayName: "Running Code Analysis for ${{ parameters.Source }}"
+  inputs:
+    targetType: 'inline'
+    script: |
+            # Add global dotnet tools path
+            $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
 
-  # Ensure dotnet-appcat tool is installed (for code and IIS analysis)
-  - task: PowerShell@2
-    displayName: "Check and Install dotnet-appcat"
-    inputs:
-      targetType: 'inline'
-      script: |
-        # Check if dotnet-appcat is installed
-        $toolInstalled = dotnet tool list -g | Select-String -Pattern 'dotnet-appcat'
-        if ($toolInstalled) {
-            Write-Output "dotnet-appcat is already installed. Updating to latest version..."
-            dotnet tool update -g dotnet-appcat
-            Write-Output "dotnet-appcat is already installed. Skipping installation."
-        } else {
-            Write-Output "Installing dotnet-appcat..."
-            dotnet tool install -g dotnet-appcat
-            Write-Output "dotnet-appcat has been installed successfully."
-        }
-
-  # Run code or IIS analysis using appcat based on selected source
-  - task: PowerShell@2
-    displayName: "Running Code Analysis for ${{ parameters.Source }}"
-    inputs:
-      targetType: 'inline'
-      script: |
-        $outputPath = "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)"
-
-        if ("${{ parameters.Source }}" -eq "Solution") {
-          $sourceTech = "dotnet"
-          Write-Output "Running appcat analysis for Solution source..."
-          appcat analyze -i "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" `
-            -o "$outputPath" `
-            --output-format "${{ parameters.formateOfReport }}" `
-            -s "$sourceTech" `
-            -t "${{ parameters.Target }}"
-        } elseif ("${{ parameters.Source }}" -eq "IISServer") {
-          $sourceTech = "iis"
-          Write-Output "Running appcat analysis for IISServer source..."
-          appcat analyze -i "${{ parameters.websiteName }}" `
-            -o "$outputPath" `
-            --output-format "${{ parameters.formateOfReport }}" `
-            -s "$sourceTech" `
-            -t "${{ parameters.Target }}"
-        } else {
-          Write-Output "Unsupported source type: ${{ parameters.Source }}"
-          exit 1
-        }
-
-
-
+            if ("${{ parameters.Source }}" -eq "Solution") {
+              Write-Output "Running appcat analysis for Solution source..."
+              appcat analyze "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" -s "${{ parameters.Source }}" -t "${{ parameters.Target }}" --non-interactive
+            } elseif ("${{ parameters.Source }}" -eq "IISServer") {
+              Write-Output "Running appcat analysis for IISServer source..."
+              appcat analyze "${{ parameters.websiteName }}" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" --source "${{ parameters.Source }}" --target "${{ parameters.Target }}" --non-interactive
+            } else {
+              Write-Output "Unsupported source type: ${{ parameters.Source }}"
+            }
