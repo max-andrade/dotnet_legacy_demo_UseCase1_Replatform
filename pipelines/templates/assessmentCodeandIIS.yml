@@ -68,19 +68,6 @@ steps:
       Write-Output "WebsiteName: $websiteName"
       Write-Output "ProjectPath: $projectPath"
 
-      Write-Output "Checking if project path exists..."
-      if (-not (Test-Path $projectPath)) {
-          Write-Error "Project path does NOT exist: $projectPath"
-          exit 1
-      } else {
-          Write-Output "Project path exists."
-      }
-
-      # DEBUG: List directory contents at project path
-      Write-Output "Listing contents of project path:"
-      Get-ChildItem -Path $projectPath | ForEach-Object { Write-Output $_.FullName }
-
-
       if ($source -eq "Solution") {
           Write-Output "Running dotnet-appcat analysis for Solution..."
           & "$toolPath" analyze `
@@ -105,5 +92,5 @@ steps:
     SOURCE: ${{ parameters.Source }}
     FORMAT: ${{ parameters.formateOfReport }}
     WEBSITENAME: ${{ parameters.websiteName }}
-    PROJECT_PATH: '$(Agent.BuildDirectory)\s\OnlineStore'
+    PROJECT_PATH: '$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj'
 
