@@ -84,5 +84,7 @@ steps:
             --target "${{ parameters.Target }}"
         } else {
           Write-Output "Unsupported source type: ${{ parameters.Source }}"
+          exit 1
         }
+
 
