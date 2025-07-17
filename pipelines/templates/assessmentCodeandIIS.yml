@@ -59,10 +59,10 @@ steps:
       $env:DOTNET_APPCAT_TELEMETRY_OPTOUT = "true"
 
       $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
-      $outputDir = "$(Agent.BuildDirectory)\AppCatReport"
+      $outputDir = "$env:BUILD_ARTIFACTSTAGINGDIRECTORY\AppCatReport"
       New-Item -ItemType Directory -Force -Path $outputDir
 
-      $projectPath = "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj"
+      $projectPath = "$env:PROJECT_PATH"
       $source = $env:SOURCE
       $format = $env:FORMAT
       $websiteName = $env:WEBSITENAME
@@ -70,6 +70,7 @@ steps:
       Write-Output "Source: $source"
       Write-Output "Format: $format"
       Write-Output "WebsiteName: $websiteName"
+      Write-Output "ProjectPath: $projectPath"
 
       if ($source -eq "Solution") {
         Write-Output "Running dotnet-appcat analysis for Solution..."
@@ -93,3 +94,5 @@ steps:
     SOURCE: ${{ parameters.Source }}
     FORMAT: ${{ parameters.formateOfReport }}
     WEBSITENAME: ${{ parameters.websiteName }}
+    PROJECT_PATH: '$(Build.SourcesDirectory)/OnlineStore/OnlineStore.csproj'
+
