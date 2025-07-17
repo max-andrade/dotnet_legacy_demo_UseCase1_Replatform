@@ -39,6 +39,7 @@ steps:
   inputs:
     targetType: 'inline'
     script: |
+            
             # Check if dotnet-appcat is installed
             $toolInstalled = dotnet tool list -g | Select-String -Pattern 'dotnet-appcat'
   
@@ -54,6 +55,7 @@ steps:
   inputs:
     targetType: 'inline'
     script: |
+
             $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
             $outputDir = "$(Build.ArtifactStagingDirectory)\AppCatReport"
             New-Item -ItemType Directory -Force -Path $outputDir
@@ -83,17 +85,17 @@ steps:
             if ($source -eq "Solution") {
                 Write-Output "Running dotnet-appcat analysis for Solution..."
                 & $toolPath "analyze" `
-                  "--input=$projectPath" `
-                  "--output=$outputDir" `
-                  "--output-format=$format" `
+                  "--input" "$projectPath" `
+                  "--output" "$outputDir" `
+                  "--output-format" "$format" `
                   "--overwrite" `
                   "--non-interactive"
             } elseif ($source -eq "IISServer") {
                 Write-Output "Running dotnet-appcat analysis for IISServer..."
                 & $toolPath "analyze" `
-                  "--input=$websiteName" `
-                  "--output=$outputDir" `
-                  "--output-format=$format" `
+                  "--input" "$websiteName" `
+                  "--output" "$outputDir" `
+                  "--output-format" "$format" `
                   "--overwrite" `
                   "--non-interactive"
             } else {
