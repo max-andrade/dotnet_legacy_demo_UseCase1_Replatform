@@ -13,9 +13,8 @@ parameters:
     type: string
     default: "json"
     values:
-      - "html"
       - "json"
-      - "csv"
+      - "yaml"
   # Source for assessment (Solution or IISServer)
   - name: "Source"
     displayName: "Please select source of assessment"
@@ -72,16 +71,15 @@ steps:
             -o "$outputPath" `
             --output-format "${{ parameters.formateOfReport }}" `
             -s "${{ parameters.Source }}" `
-            -t "${{ parameters.Target }}" `
-            --non-interactive
+            -t "${{ parameters.Target }}"
         } elseif ("${{ parameters.Source }}" -eq "IISServer") {
           Write-Output "Running appcat analysis for IISServer source..."
           appcat analyze "${{ parameters.websiteName }}" `
             -o "$outputPath" `
             --output-format "${{ parameters.formateOfReport }}" `
             -s "${{ parameters.Source }}" `
-            -t "${{ parameters.Target }}" `
-            --non-interactive
+            -t "${{ parameters.Target }}"
         } else {
           Write-Output "Unsupported source type: ${{ parameters.Source }}"
         }
+
