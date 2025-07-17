@@ -73,8 +73,7 @@ steps:
             --output "$outputPath" `
             --output-format "${{ parameters.formateOfReport }}" `
             --source "${{ parameters.Source }}" `
-            --target "${{ parameters.Target }}" `
-            --non-interactive
+            --target "${{ parameters.Target }}"
         } elseif ("${{ parameters.Source }}" -eq "IISServer") {
           Write-Output "Running appcat analysis for IISServer source..."
           appcat analyze `
@@ -82,8 +81,8 @@ steps:
             --output "$outputPath" `
             --output-format "${{ parameters.formateOfReport }}" `
             --source "${{ parameters.Source }}" `
-            --target "${{ parameters.Target }}" `
-            --non-interactive
+            --target "${{ parameters.Target }}"
         } else {
           Write-Output "Unsupported source type: ${{ parameters.Source }}"
         }
+
