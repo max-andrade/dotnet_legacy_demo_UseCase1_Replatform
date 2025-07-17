@@ -18,11 +18,10 @@ parameters:
 - name: formateOfReport
   displayName: "Please select formate of Report"
   type: string
-  default: "html"
+  default: "json"
   values:
-    - "html"
     - "json"
-    - "csv"
+    - "yaml"
 - name: "Source"
   displayName: "Please select source of assessment"
   type: "string"
