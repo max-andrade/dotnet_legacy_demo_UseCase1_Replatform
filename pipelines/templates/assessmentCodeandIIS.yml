@@ -66,23 +66,15 @@ steps:
       Write-Output "Project path for analysis: $projectPath"
 
       if ("${{ parameters.Source }}" -eq "Solution") {
-        Write-Output "Running dotnet-appcat analysis for Solution..."
-        & "$toolPath" analyze `
-          --input "$projectPath" `
-          --output "$outputDir" `
-          --output-format "${{ parameters.formateOfReport }}" `
-          --non-interactive
-      } elseif ("${{ parameters.Source }}" -eq "IISServer") {
-        Write-Output "Running dotnet-appcat analysis for IISServer..."
-        & "$toolPath" analyze `
-          --input "${{ parameters.websiteName }}" `
-          --output "$outputDir" `
-          --output-format "${{ parameters.formateOfReport }}" `
-          --non-interactive
-      } else {
-        Write-Error "Unsupported source type: ${{ parameters.Source }}"
-        exit 1
-      }
+            Write-Output "Running appcat analysis for Solution source..."
+            appcat analyze "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" -s "${{ parameters.Source }}" -t "${{ parameters.Target }}" --non-interactive
+          } elseif ("${{ parameters.Source }}" -eq "IISServer") {
+            Write-Output "Running appcat analysis for IISServer source..."
+            #appcat analyze "${{ parameters.websiteName }}" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --source "${{ parameters.Source }}" --target "${{ parameters.Target }}" --non-interactive
+            appcat analyze "${{ parameters.websiteName }}" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" --source "${{ parameters.Source }}" --target "${{ parameters.Target }}" --non-interactive
+          } else {
+            Write-Output "Unsupported source type: ${{ parameters.Source }}"
+          }
 
 
 
