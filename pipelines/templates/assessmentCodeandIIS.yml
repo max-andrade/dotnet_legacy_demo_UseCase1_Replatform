@@ -77,7 +77,8 @@ steps:
           & appcat analyze `
               --input "$projectPath" `
               --output "$outputDir" `
-              --output-format "$format"
+              --output-format "$format" `
+              --overwrite
       } elseif ($source -eq "IISServer") {
           Write-Output "Running dotnet-appcat analysis for IISServer..."
           & appcat analyze `
