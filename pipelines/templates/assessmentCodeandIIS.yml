@@ -74,14 +74,16 @@ steps:
               --input "$projectPath" `
               --output "$outputDir" `
               --output-format "$format" `
-              --overwrite
+              --overwrite `
+              --non-interactive
       } elseif ($source -eq "IISServer") {
           Write-Output "Running dotnet-appcat analysis for IISServer..."
           & "$toolPath" analyze `
               --input "$websiteName" `
               --output "$outputDir" `
               --output-format "$format" `
-              --overwrite
+              --overwrite `
+              --non-interactive
       } else {
           Write-Error "Unsupported source type: $source"
           exit 1
@@ -91,6 +93,4 @@ steps:
     FORMAT: ${{ parameters.formateOfReport }}
     WEBSITENAME: ${{ parameters.websiteName }}
     PROJECT_PATH: '$(Agent.BuildDirectory)\s\OnlineStore'
-    NO_COLOR: '1'
-    DOTNET_ENVIRONMENT: 'Production' 
 
