@@ -92,4 +92,5 @@ steps:
     WEBSITENAME: ${{ parameters.websiteName }}
     PROJECT_PATH: '$(Agent.BuildDirectory)\s\OnlineStore'
     NO_COLOR: '1'
+    DOTNET_ENVIRONMENT: 'Production' 
 
