@@ -57,34 +57,40 @@ steps:
       $env:DOTNET_APPCAT_NONINTERACTIVE = "true"
       $env:DOTNET_APPCAT_TELEMETRY_OPTOUT = "true"
 
-      $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
       $outputDir = "$env:BUILD_ARTIFACTSTAGINGDIRECTORY\AppCatReport"
       New-Item -ItemType Directory -Force -Path $outputDir
 
       $projectPath = "$env:PROJECT_PATH"
-      $source = $env:SOURCE
-      $format = $env:FORMAT
-      $websiteName = $env:WEBSITENAME
+      $reportName = "${{ parameters.reportName }}"
+      $format = "${{ parameters.formateOfReport }}"  # html, json, csv (html in your case)
+      $websiteName = "${{ parameters.websiteName }}"
+      $source = "${{ parameters.Source }}"
 
       Write-Output "Source: $source"
       Write-Output "Format: $format"
+      Write-Output "ReportName: $reportName"
       Write-Output "WebsiteName: $websiteName"
       Write-Output "ProjectPath: $projectPath"
 
       if ($source -eq "Solution") {
           Write-Output "Running dotnet-appcat analysis for Solution..."
           & appcat analyze `
-              --input "$projectPath" `
+              "$projectPath" `
+              --report "$reportName" `
+              --serializer "$format" `
               --output "$outputDir" `
-              --output-format "$format" `
               --overwrite
-      } elseif ($source -eq "IISServer") {
+      }
+      elseif ($source -eq "IISServer") {
           Write-Output "Running dotnet-appcat analysis for IISServer..."
           & appcat analyze `
-              --input "$websiteName" `
+              "$websiteName" `
+              --report "$reportName" `
+              --serializer "$format" `
               --output "$outputDir" `
-              --output-format "$format"
-      } else {
+              --overwrite
+      }
+      else {
           Write-Error "Unsupported source type: $source"
           exit 1
       }
