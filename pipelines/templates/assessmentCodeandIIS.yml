@@ -83,5 +83,4 @@ steps:
           Write-Output "Unsupported source type: ${{ parameters.Source }}"
         }
 
-          }
 
