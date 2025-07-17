@@ -61,24 +61,22 @@ steps:
       New-Item -ItemType Directory -Force -Path $outputDir
 
       if ("${{ parameters.Source }}" -eq "Solution") {
-        Write-Output "Running appcat analysis for Solution source..."
-        appcat analyze `
+        Write-Output "Running dotnet-appcat analysis for Solution..."
+        dotnet-appcat analyze `
           --input "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" `
           --output "$outputDir" `
-          --output-format "${{ parameters.formateOfReport }}" `
-          --source "dotnet" `
-          --target "${{ parameters.Target }}"
+          --output-format "${{ parameters.formateOfReport }}"
       } elseif ("${{ parameters.Source }}" -eq "IISServer") {
-        Write-Output "Running appcat analysis for IISServer source..."
-        appcat analyze `
+        Write-Output "Running dotnet-appcat analysis for IISServer..."
+        dotnet-appcat analyze `
           --input "${{ parameters.websiteName }}" `
           --output "$outputDir" `
-          --output-format "${{ parameters.formateOfReport }}" `
-          --source "IISServer" `
-          --target "${{ parameters.Target }}"
+          --output-format "${{ parameters.formateOfReport }}"
       } else {
         Write-Error "Unsupported source type: ${{ parameters.Source }}"
         exit 1
       }
+
+
 
 
