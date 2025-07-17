@@ -76,14 +76,14 @@ steps:
           & appcat analyze `
               --input "$projectPath" `
               --output "$outputDir" `
-              --output-format "$format" `
+              --output-format "json" `
               --overwrite
       } elseif ($source -eq "IISServer") {
           Write-Output "Running dotnet-appcat analysis for IISServer..."
           & appcat analyze `
               --input "$websiteName" `
               --output "$outputDir" `
-              --output-format "$format"
+              --output-format "json"
       } else {
           Write-Error "Unsupported source type: $source"
           exit 1
