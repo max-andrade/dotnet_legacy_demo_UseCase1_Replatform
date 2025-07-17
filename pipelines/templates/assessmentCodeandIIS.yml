@@ -81,6 +81,8 @@ steps:
               Write-Error "❌ Project path does not exist: $projectPath"
               exit 1
             }
+            
+            Write-Output "Command: & $toolPath analyze --input $projectPath --output $outputDir --output-format $format --overwrite --non-interactive"
 
             if ($source -eq "Solution") {
                 Write-Output "Running dotnet-appcat analysis for Solution..."
