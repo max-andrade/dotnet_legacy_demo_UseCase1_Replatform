@@ -54,12 +54,12 @@ steps:
   inputs:
     targetType: 'inline'
     script: |
-      $toolPath = "$env:USERPROFILE\\.dotnet\\tools\\appcat.exe"
-      $outputDir = "$(Build.ArtifactStagingDirectory)\\AppCatReport"
+      $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
+      $outputDir = "$(Build.ArtifactStagingDirectory)\AppCatReport"
       New-Item -ItemType Directory -Force -Path $outputDir
       
 
-      $projectPath = "$(Build.SourcesDirectory)\\OnlineStore\\OnlineStore.csproj"
+      $projectPath = "$(Build.SourcesDirectory)\OnlineStore\OnlineStore.csproj"
       $source ="${{ parameters.Source }}"
       $format = "${{ parameters.formateOfReport }}"
       $websiteName = "${{ parameters.websiteName }}"
@@ -70,7 +70,7 @@ steps:
       Write-Output "ProjectPath: $projectPath"
       write-Output "toolPath: $toolPath"
 
-      if (-Not (Test-Path $toolPath)) {
+        if (-Not (Test-Path $toolPath)) {
         Write-Error "❌ dotnet-appcat tool not found at $toolPath"
         exit 1
       }
