@@ -55,6 +55,8 @@ steps:
   inputs:
     targetType: 'inline'
     script: |
+      $env:DOTNET_APPCAT_NONINTERACTIVE = "true"
+      
       $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
       $outputDir = "$(Agent.BuildDirectory)\AppCatReport"
       New-Item -ItemType Directory -Force -Path $outputDir
@@ -78,6 +80,7 @@ steps:
         Write-Error "Unsupported source type: ${{ parameters.Source }}"
         exit 1
       }
+
 
 
 
