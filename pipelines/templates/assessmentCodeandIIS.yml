@@ -92,5 +92,5 @@ steps:
     SOURCE: ${{ parameters.Source }}
     FORMAT: ${{ parameters.formateOfReport }}
     WEBSITENAME: ${{ parameters.websiteName }}
-    PROJECT_PATH: '$(Agent.BuildDirectory)\s\OnlineStore'
+    PROJECT_PATH: '$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.sln'
 
