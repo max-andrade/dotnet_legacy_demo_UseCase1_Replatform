@@ -54,18 +54,14 @@ steps:
   inputs:
     targetType: 'inline'
     script: |
-      $env:DOTNET_APPCAT_NONINTERACTIVE = "true"
-      $env:DOTNET_APPCAT_TELEMETRY_OPTOUT = "true"
-      $env:SPECTRE_CONSOLE_DISABLE = "true"
-
       $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
       $outputDir = "$env:BUILD_ARTIFACTSTAGINGDIRECTORY\AppCatReport"
       New-Item -ItemType Directory -Force -Path $outputDir
 
       $projectPath = "$env:PROJECT_PATH"
-      $source = $env:SOURCE
-      $format = $env:FORMAT
-      $websiteName = $env:WEBSITENAME
+      $source = "$env:SOURCE"
+      $format = "$env:FORMAT"
+      $websiteName = "$env:WEBSITENAME"
 
       Write-Output "Source: $source"
       Write-Output "Format: $format"
@@ -97,5 +93,6 @@ steps:
     PROJECT_PATH: '$(Build.SourcesDirectory)\OnlineStore'
     DOTNET_APPCAT_NONINTERACTIVE: "true"
     DOTNET_APPCAT_TELEMETRY_OPTOUT: "true"
-    SPECTRE_CONSOLE_DISABLE: "true"
+    SPECTRE_CONSOLE_DISABLE: "true"  
+
 
