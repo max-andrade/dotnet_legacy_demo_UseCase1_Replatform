@@ -9,10 +9,11 @@ parameters:
 - name: formateOfReport
   displayName: "Please select formate of Report"
   type: string
-  default: "json"
+  default: "html"
   values:
+    - "html"
     - "json"
-    - "yaml"
+    - "csv"
 - name: "Source"
   displayName: "Please select source of assessment"
   type: "string"
@@ -23,7 +24,7 @@ parameters:
 - name: "Target"
   displayName: "Please input target location for deployment"
   type: "string"
-  default: "AppService.Windows"    
+  default: "AppService.Linux"    
   values:
     - "AppService.Linux"
     - "AppService.Windows"
@@ -39,7 +40,6 @@ steps:
   inputs:
     targetType: 'inline'
     script: |
-            
             # Check if dotnet-appcat is installed
             $toolInstalled = dotnet tool list -g | Select-String -Pattern 'dotnet-appcat'
   
@@ -51,53 +51,18 @@ steps:
                 Write-Output "dotnet-appcat has been installed successfully."
             }
 - task: PowerShell@2
-  displayName: "Running Code Analysis"
+  displayName: "Running Code Analysis for ${{ parameters.Source }}"
   inputs:
     targetType: 'inline'
     script: |
-
             $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
-            $outputDir = "$(Build.ArtifactStagingDirectory)\AppCatReport"
-            New-Item -ItemType Directory -Force -Path $outputDir
-            
-
-            $projectPath = "$(Build.SourcesDirectory)\OnlineStore\OnlineStore.csproj"
-            $source ="${{ parameters.Source }}"
-            $format = "${{ parameters.formateOfReport }}"
-            $websiteName = "${{ parameters.websiteName }}"
-
-            Write-Output "Source: $source"
-            Write-Output "Format: $format"
-            Write-Output "WebsiteName: $websiteName"
-            Write-Output "ProjectPath: $projectPath"
-            Write-Output "toolPath: $toolPath"
-
-              if (-Not (Test-Path $toolPath)) {
-              Write-Error "❌ dotnet-appcat tool not found at $toolPath"
-              exit 1
-            }
-
-            if (-Not (Test-Path $projectPath)) {
-              Write-Error "❌ Project path does not exist: $projectPath"
-              exit 1
-            }
-
-            Write-Output "Command: & $toolPath analyze --input $projectPath --output $outputDir --output-format $format --overwrite --non-interactive"
-
-            if ($source -eq "Solution") 
-            {
-                Write-Output "Running dotnet-appcat analysis for Solution..."
-                & $toolPath analyze `--input "$projectPath" `--output "$outputDir" `--output-format "$format" `--overwrite `--non-interactive
-            }
-            elseif ($source -eq "IISServer") {
-                Write-Output "Running dotnet-appcat analysis for IISServer..."
-                & $toolPath "analyze" `
-                  "--input" "$websiteName" `
-                  "--output" "$outputDir" `
-                  "--output-format" "$format" `
-                  "--overwrite" `
-                  "--non-interactive"
+            if ("${{ parameters.Source }}" -eq "Solution") {
+              Write-Output "Running appcat analysis for Solution source..."
+              $toolPath analyze "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" -s "${{ parameters.Source }}" -t "${{ parameters.Target }}" --non-interactive
+            } elseif ("${{ parameters.Source }}" -eq "IISServer") {
+              Write-Output "Running appcat analysis for IISServer source..."
+              #appcat analyze "${{ parameters.websiteName }}" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --source "${{ parameters.Source }}" --target "${{ parameters.Target }}" --non-interactive
+              appcat analyze "${{ parameters.websiteName }}" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" --source "${{ parameters.Source }}" --target "${{ parameters.Target }}" --non-interactive
             } else {
-                Write-Error "Unsupported source type: $source"
-                exit 1
+              Write-Output "Unsupported source type: ${{ parameters.Source }}"
             }
