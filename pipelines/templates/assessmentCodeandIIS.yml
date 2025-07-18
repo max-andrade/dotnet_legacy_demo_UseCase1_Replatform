@@ -1,40 +1,52 @@
 parameters:
-- name: "reportName"
-  displayName: "reportName"
-  type: "string"
-  default: "SolutionReport"
-  values:
-    - SolutionReport
-    - IISServerReport
-- name: formateOfReport
-  displayName: "Please select formate of Report"
-  type: string
-  default: "html"
-  values:
-    - "html"
-    - "json"
-    - "csv"
-- name: "Source"
-  displayName: "Please select source of assessment"
-  type: "string"
-  default: "Solution"
-  values:
-    - "Solution"
-    - "IISServer"
-- name: "Target"
-  displayName: "Please input target location for deployment"
-  type: "string"
-  default: "AppService.Windows"    
-  values:
-    - "AppService.Linux"
-    - "AppService.Windows"
-- name: "websiteName"
-  displayName: "websiteName"
-  type: "string"
-  default: "OnlineShopping"
+  # Name of the report to be generated (SolutionReport or IISServerReport)
+  - name: "reportName"
+    displayName: "reportName"
+    type: "string"
+    default: "SolutionReport"
+    values:
+      - SolutionReport
+      - IISServerReport
+
+  # Format of the assessment report (html, json, or csv)
+  - name: formateOfReport
+    displayName: "Please select formate of Report"
+    type: string
+    default: "html"
+    values:
+      - "html"
+      - "json"
+      - "csv"
+
+  # Source type for assessment (Solution or IISServer)
+  - name: "Source"
+    displayName: "Please select source of assessment"
+    type: "string"
+    default: "Solution"
+    values:
+      - "Solution"
+      - "IISServer"
+
+  # Target deployment location (AppService.Linux or AppService.Windows)
+  - name: "Target"
+    displayName: "Please input target location for deployment"
+    type: "string"
+    default: "AppService.Windows"    
+    values:
+      - "AppService.Linux"
+      - "AppService.Windows"
+
+  # Website name for IISServer assessment
+  - name: "websiteName"
+    displayName: "websiteName"
+    type: "string"
+    default: "OnlineShopping"
 steps:
+# Checkout the repository and clean the working directory
 - checkout: self
   clean: true  
+
+# Step 1: Ensure dotnet-appcat tool is installed globally
 - task: PowerShell@2
   displayName: "Check and Install dotnet-appcat"
   inputs:
@@ -42,7 +54,7 @@ steps:
     script: |
             # Check if dotnet-appcat is installed
             $toolInstalled = dotnet tool list -g | Select-String -Pattern 'dotnet-appcat'
-  
+            
             if ($toolInstalled) {
                 Write-Output "dotnet-appcat is already installed. Skipping installation."
             } else {
@@ -50,17 +62,23 @@ steps:
                 dotnet tool install -g dotnet-appcat
                 Write-Output "dotnet-appcat has been installed successfully."
             }
+
+# Step 2: Run code analysis using appcat for either Solution or IISServer source
 - task: PowerShell@2
   displayName: "Running Code Analysis for ${{ parameters.Source }}"
   inputs:
     targetType: 'inline'
     script: |
+            # Set the path to the appcat tool
             $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
+            # Run analysis based on the selected source type
             if ("${{ parameters.Source }}" -eq "Solution") {
               Write-Output "Running appcat analysis for Solution source..."
+              # Analyze the OnlineStore.csproj for solution-based assessment
               & $toolPath analyze "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" -s "${{ parameters.Source }}" -t "${{ parameters.Target }}" --non-interactive
             } elseif ("${{ parameters.Source }}" -eq "IISServer") {
               Write-Output "Running appcat analysis for IISServer source..."
+              # Analyze the IIS website for server-based assessment
               #appcat analyze "${{ parameters.websiteName }}" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --source "${{ parameters.Source }}" --target "${{ parameters.Target }}" --non-interactive
               & $toolPath analyze "${{ parameters.websiteName }}" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" --source "${{ parameters.Source }}" --target "${{ parameters.Target }}" --non-interactive
             } else {
