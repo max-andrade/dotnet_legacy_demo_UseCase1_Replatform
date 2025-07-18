@@ -1,0 +1,85 @@
+# Azure DevOps Pipeline for Appcat Assessment
+
+# Uncomment the following lines to enable CI trigger on main branch
+# trigger:
+#   - main
+
+# Define the agent pool to be used for all jobs
+pool:
+    name: AzureMigratePool
+
+# Pipeline parameters for customizing the assessment
+parameters:
+  # Name of the report to be generated
+  - name: "reportName"
+    displayName: "reportName"
+    type: "string"
+    default: "SolutionReport"
+    values:
+      - SolutionReport
+      - IISServerReport
+
+  # Format of the assessment report
+  - name: formateOfReport
+    displayName: "Please select formate of Report"
+    type: string
+    default: "html"
+    values:
+      - "html"
+      - "json"
+      - "csv"
+
+  # Source type for assessment (Solution or IISServer)
+  - name: "Source"
+    displayName: "Please select source of assessment"
+    type: "string"
+    default: "Solution"
+    values:
+      - "Solution"
+      - "IISServer"
+
+  # Target deployment location
+  - name: "Target"
+    displayName: "Please input target location for deployment"
+    type: "string"
+    default: "AppService.Windows"    
+    values:
+      - "AppService.Linux"
+      - "AppService.Windows"
+
+  # Website name for IISServer assessment
+  - name: "websiteName"
+    displayName: "websiteName"
+    type: "string"
+    default: "OnlineShopping"
+
+# Define pipeline stages
+stages:
+  # Stage for code assessment
+  - stage: CodeAssessment
+    displayName: 'Code Assessment'
+    variables:
+      # Repository name variable
+      - name: "reponame"
+        value: "OnlineStore"
+
+      # Path to the checked-out repository
+      - name: "repopath"
+        value: "$(Agent.BuildDirectory)/s/$(reponame)"
+    jobs:
+      # Job for running the code assessment
+      - job: CodeAssessmentJob
+        displayName: 'Code Assessment Job'
+        pool:
+          name: AzureMigratePool
+          demands:
+            - agent.name -equals AzureMod
+        steps:
+          # Use the assessment template and pass pipeline parameters
+          - template: templates/assessmentCodeandIIS.yml
+            parameters:
+              reportName: ${{ parameters.reportName }}
+              formateOfReport: ${{ parameters.formateOfReport }}
+              Source: ${{ parameters.Source }}
+              Target: ${{ parameters.Target }}
+              websiteName: ${{ parameters.websiteName }}

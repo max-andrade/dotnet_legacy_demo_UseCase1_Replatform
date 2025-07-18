@@ -1,0 +1,49 @@
+parameters:
+  # Build configuration (Release/Debug)
+  - name: buildConfiguration
+    type: string
+    default: 'Release'
+
+# Steps to build and package the .NET application
+steps:
+  # Checkout the repository
+  - checkout: self
+    clean: true  
+
+  # Install the required .NET Core SDK
+  - task: UseDotNet@2  
+    displayName: 'Install .NET Core SDK'
+    inputs:
+      version: '3.0.103'
+
+  # Install NuGet tool
+  - task: NuGetToolInstaller@1
+    displayName: 'Install NuGet'
+
+  # Restore NuGet packages for the solution
+  - task: NuGetCommand@2
+    displayName: 'Restore NuGet packages'
+    inputs:
+      command: 'restore'
+      restoreSolution: 'AppModAzureMigrate/OnlineStore/*.sln'
+      feedsToUse: 'select'
+
+  # Build the .NET projects
+  - task: DotNetCoreCLI@2
+    displayName: 'Build'
+    inputs:
+      command: 'build'
+      projects: '**/*.csproj'
+      arguments: '--configuration ${{ parameters.buildConfiguration }}'
+
+  # Publish the build output to the artifact staging directory
+  - task: DotNetCoreCLI@2
+    displayName: 'Pack Binaries'
+    inputs:
+      command: 'publish'
+      projects: '**/*.csproj'
+      arguments: '--configuration ${{ parameters.buildConfiguration }} --output $(Build.ArtifactStagingDirectory)'
+
+  # Publish the artifact for deployment
+  - publish: $(Build.ArtifactStagingDirectory)
+    artifact: WebApp

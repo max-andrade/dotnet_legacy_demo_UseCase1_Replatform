@@ -1,0 +1,14 @@
+﻿@model IEnumerable<OnlineStore.Models.Database.Product>
+@{
+    ViewData["Title"] = "Home Page";
+}
+<br />
+
+<br />
+<div class="card-columns">
+    @foreach (var i in Model)
+    {
+        @await Html.PartialAsync("_CardProduct", i);
+    }
+</div>
+

@@ -1,0 +1,105 @@
+﻿@model OnlineStore.Models.ViewModel.UserPurchasesViewModel
+
+@{
+    ViewData["Title"] = "UserPurchases";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .purchase-container {
+        background-color: #f9f9f9;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .purchase-container h4 {
+        margin-bottom: 10px;
+    }
+
+    .purchase-table {
+        margin-left: 10px;
+    }
+
+    .purchase-table th,
+    .purchase-table td {
+        vertical-align: middle;
+    }
+
+    .address-info {
+        margin-top: 20px;
+    }
+
+    .total-price-info {
+        margin-top: 20px;
+        margin-bottom: 0;
+    }
+</style>
+
+<h3 class="text-center mb-4">Ordered Products</h3>
+
+<div class="container">
+    @foreach(var purchase in Model.Purchases)
+    {
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="purchase-container">
+                    <h6>Purchased on @purchase.CreationTime</h6>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table class="table purchase-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product name</th>
+                                        <th>Count</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var purchaseProduct in purchase.PurchaseProducts)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <a asp-action="Index" asp-controller="Product" asp-route-id="@purchaseProduct.ProductId">@purchaseProduct.Product.Name</a>
+                                            </td>
+                                            <td>@purchaseProduct.Count</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row address-info">
+                        <div class="col-md-12">
+                            <h6>Deliver to: @purchase.Name</h6>
+                        </div>
+                    </div>
+                    <div class="row address-info">
+                        <div class="col-md-12">
+                            @{
+                                var addressParts = purchase.Address.Split(',').ToList();
+                                addressParts.RemoveAt(addressParts.Count - 1);
+                                var fullAddress = string.Join(", ", addressParts);
+                            }
+                            <h6>Address: @fullAddress</h6>
+                        </div>
+                    </div>
+                     <div class="row address-info">
+                        <div class="col-md-12">
+                            <h6>Delivery Option: @purchase.Address.Split(',').Last()</h6>
+                        </div>
+                    </div>
+                    <div class="row total-price-info">
+                        <div class="col-md-12">
+                            <h6>Total price: @purchase.FullPrice</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr />
+    }
+</div>
+
+<div class="text-center">
+    <a asp-action="Index" asp-controller="Home" class="btn btn-primary">Back to Main page</a>
+</div>

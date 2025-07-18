@@ -1,0 +1,101 @@
+
+parameters:
+  # Build configuration (Release/Debug)
+  - name: buildConfiguration
+    type: string
+    default: 'Release'
+  # Port for IIS site binding
+  - name: port
+    displayName: 'siteport'
+    type: string
+    default: '56625'  
+
+# Steps to deploy the application to IIS
+steps:
+  # Checkout the repository
+  - checkout: self 
+    clean: true  
+
+  # Download the build artifact (WebApp)
+  - download: current
+    artifact: WebApp
+    patterns: '**/*.zip' 
+
+  # Create the destination folder for deployment
+  - task: PowerShell@2
+    displayName: 'Create Destination Folder'
+    inputs:
+      targetType: 'inline'
+      script: |
+        $artifactPath = "$(Build.ArtifactStagingDirectory)\drop"
+        $destinationPath = "C:\inetpub\wwwroot\$(projectName)" 
+        New-Item -Path $destinationPath -ItemType Directory
+
+  # Create or update the IIS website and app pool
+  - task: IISWebAppManagementOnMachineGroup@0
+    displayName: 'Create or Update Website'
+    inputs:
+      IISDeploymentType: 'IISWebsite'
+      ActionIISWebsite: 'CreateOrUpdateWebsite'
+      WebsiteName: '$(websiteName)'
+      WebsitePhysicalPath: '%SystemDrive%\inetpub\wwwroot\$(projectName)'
+      WebsitePhysicalPathAuth: 'WebsiteWindowsAuth'
+      WebsiteAuthUserName: '$(WebsiteAuthUserName)'
+      WebsiteAuthUserPassword: '$(WebsiteAuthUserPassword)'
+      CreateOrUpdateAppPoolForWebsite: true
+      AppPoolNameForWebsite: '$(appPoolName)'
+      DotNetVersionForWebsite: 'No Managed Code'
+      PipeLineModeForWebsite: 'Integrated'
+      AppPoolIdentityForWebsite: 'ApplicationPoolIdentity'
+      AddBinding: true
+      Bindings: |
+        {
+          bindings:[
+            {
+              "protocol":"http",
+              "ipAddress":"*",
+              "hostname":"",
+              "port":"${{ parameters.port }}",
+              "sslThumbprint":"",
+              "sniFlag":false
+            }
+          ]
+        }
+
+  # Stop the IIS website before deployment
+  - task: IISWebAppManagementOnMachineGroup@0
+    name: 'StopIIS'
+    displayName: 'Stop IIS website'
+    inputs:
+      IISDeploymentType: 'IISWebsite'
+      ActionIISWebsite: 'StopWebsite'
+      StartStopWebsiteName: '$(websiteName)'
+      AppPoolName: $(appPoolName)
+
+  # Copy and extract the build artifact to the destination folder
+  - task: PowerShell@2
+    displayName: 'Copy and Extract Artifact'
+    inputs:
+      targetType: 'inline'
+      script: |
+        $artifactPath = "$(Agent.BuildDirectory)\WebApp"
+        Write-Host $artifactPath
+
+        $destinationPath = "C:\inetpub\wwwroot\$(projectName)"
+        Write-Host $destinationPath
+
+        Copy-Item -Path "$artifactPath\*" -Destination $destinationPath -Recurse -Force
+        Write-Host "Unzipping artifact from $artifactPath"
+        Write-Host "Unzipping artifact from $destinationPath"
+        Expand-Archive -Path "$artifactPath\*.zip" -DestinationPath $destinationPath -Force
+        Write-Host "wwwroot file copy completed for site $(projectName)."
+
+  # Start the IIS website after deployment
+  - task: IISWebAppManagementOnMachineGroup@0
+    name: 'StartIIS'
+    displayName: 'Start IIS website'
+    inputs:
+      IISDeploymentType: 'IISWebsite'
+      ActionIISWebsite: 'StartWebsite'
+      StartStopWebsiteName: '$(websiteName)'
+      AppPoolName: $(appPoolName)

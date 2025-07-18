@@ -1,0 +1,162 @@
+﻿@model OnlineStore.Models.ViewModel.ProductViewModel
+@{
+    ViewData["Title"] = "Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .send {
+        size: larger;
+        color: #17a2b8
+    }
+</style>
+<h3 class="text-center">@Model.Product.Name</h3>
+<hr />
+<div class="container">
+    <div class="row">
+        <div class="col container" style="height: 300px">
+            <img class="h-100" src="/image/@Model.Product.Image.Path" />
+        </div>
+        <div class="col">
+            <dl class="row">
+                <dt class="col-sm-2">
+                    Brand
+                </dt>
+                <dd class="col-sm-10">
+                    @Model.Product.Producer
+                </dd>
+                <dt class="col-sm-2">
+                    Model
+                </dt>
+                <dd class="col-sm-10">
+                    @Model.Product.Model
+                </dd>
+                <dt class="col-sm-2">
+                    Description
+                </dt>
+                <dd class="col-sm-10">
+                    @Model.Product.Description
+                </dd>
+                <dt class="col-sm-2">
+                    Category
+                </dt>
+                <dd class="col-sm-10">
+                    @Model.Product.Category.Name
+                </dd>
+                <dt class="col-sm-2">
+                    Price
+                </dt>
+                <dd class="col-sm-10">
+                    $@Model.Product.Price
+                </dd>
+
+                <dd class="col-sm-10 offset-sm-2">
+                    <div class="form-group">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            @if (Model.InShopingCart)
+                            {
+                                <p style="margin-left:20px">&nbsp; Added to shopping cart</p>
+                                <a class="btn btn-dark" style="margin-left:40px" href="/api/cart/remove/@Model.Product.Id?redirect=@Context.Request.Path">Remove from shopping cart</a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-success" href="/api/cart/add/@Model.Product.Id?redirect=@Context.Request.Path">Add to shopping cart</a>
+                            }
+
+                            @if (Model.CanEditProduct)
+                            {
+                                <a class="btn btn-primary ml-4" asp-controller="Product" asp-action="Edit" asp-route-Id="@Model.Product.Id">Edit</a>
+                            }
+                        }
+                    </div>
+                </dd>
+            </dl>
+        </div>
+    </div>
+    <br />
+    <script src="~/lib/jquery/dist/jquery.js" type="text/javascript"></script>
+    <script>
+        $("#arate").click(function () {
+            let rate = $("#rate").val();
+            this.href = this.href.replace("#", rate);
+        });
+    </script>
+    @if ((bool)Model.Product.CommentsEnabled)
+    {
+        <h5>Comments @Model.Comments.Count</h5>
+        <form>
+            @if (Model.InPurchase)
+            {
+                <fieldset>
+                    <div class="form-group" style="display: flex; align-items: center;">
+                        @* <label for="disabledTextInput">Comment</label> *@
+                        <input type="text" style="height:50px; width: 80%" rows="4" id="commenttext" class="form-control" placeholder="Write a comment...">
+                        @* <a id="makecomment" href="/api/comment/@Model.Product.Id?comment=#&redirect=@Context.Request.Path">Send</a> *@
+
+                        <a id="makecomment" href="/api/comment/@Model.Product.Id?comment=#&redirect=@Context.Request.Path" style="margin-left:10px">
+                            <i class="fas fa-paper-plane send"></i>
+
+                        </a>
+                    </div>
+
+                </fieldset>
+            }
+            else
+            {
+                <fieldset disabled>
+                    <div class="form-group" style="display: flex; align-items: center;">
+                        @* <label for="disabledTextInput">Comment</label> *@
+
+                        <input type="text" style="height:50px; width: 80%" class="form-control" />
+                        @* <button type="submit" class="btn btn-primary">Send</button>
+                <button type="submit" class="btn btn-primary" style="margin-left:10px">
+                <i class="fas fa-paper-plane"></i>
+                </button> *@
+                        <a disabled style="margin-left:10px;">
+                            <i class="fas fa-paper-plane send"></i>
+
+                        </a>
+                    </div>
+                </fieldset>
+            }
+            <script>
+                $("#makecomment").click(function () {
+                    let text = $("#commenttext").val();
+                    if (!text) { return false; }
+                    console.log(text);
+                    this.href = this.href.replace("#", text);
+                    console.log(this.href);
+                });
+            </script>
+        </form>
+        <div class="container">
+            @if (Model.Comments.Count != 0)
+            {
+                <hr />
+                @foreach (var i in Model.Comments)
+                {
+                    <div class="comment">
+                        <p style="font-weight:500">@i.User.Name @i.User.Surname : </p>
+                        <div style="display:flex; justify-content: space-between;">
+                            <p>@i.Text</p>
+                            <i style="font-size:smaller">@i.CommentDate</i>
+                        </div>
+                    </div>
+                    if (Model.CanEditComments)
+                    {
+                        <a class="btn btn-info"
+                           asp-controller="Product"
+                           asp-action="EditComment"
+                           asp-route-productId="@Model.Product.Id"
+                           asp-route-userId="@i.UserId">Edit Comment</a>
+                        <hr />
+                    }
+                }
+            }
+        </div>
+    }
+    else
+    {
+        <h4>Comments was disabled for this product</h4>
+    }
+</div>

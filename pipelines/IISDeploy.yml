@@ -1,0 +1,74 @@
+
+
+# Pipeline to build and deploy the OnlineStore application to IIS
+# Uncomment the trigger below to enable CI on main branch
+# trigger:
+# - main
+
+pool:
+    # Agent pool to use for running jobs
+    name: AzureMigratePool
+ 
+parameters:
+  # Build configuration parameter (Release/Debug)
+  - name: buildConfiguration
+    displayName: 'Build Configuration'
+    type: string
+    default: 'Release'
+  # Port for IIS site
+  - name: port
+    displayName: 'siteport'
+    type: string
+    default: '56625'
+
+variables:
+  # Variable group containing IIS server credentials
+  - group: IISServerCredentials
+  # Build configuration variable
+  - name: buildConfiguration
+    value: 'Release'
+  # Unique project name per build
+  - name: projectName
+    value: $(Build.BuildId)
+  # IIS Website and App Pool names
+  - name: websiteName
+    value: 'OnlineShopping'
+  - name: appPoolName
+    value: 'OnlineShopping'  
+
+
+# Build Stage: Compiles the .NET application
+stages:
+- stage: Build
+  displayName: 'Build the DotNet Application'
+  jobs:
+  - job: Build
+    displayName: 'Build'
+    pool:
+      name: AzureMigratePool
+      demands:
+        - agent.name -equals AzureMod
+    steps:
+      # Use template for .NET build
+      - template: templates/DotNetBuild.yml
+        parameters:
+          buildConfiguration: ${{ parameters.buildConfiguration }}
+
+
+# Deploy Stage: Deploys the built application to IIS
+- stage: 'Deploy'
+  displayName: 'Deploy'
+  dependsOn: 'Build'
+  jobs:
+    - job: Deploy
+      displayName: 'Deploy to IIS'
+      pool: 
+        name: AzureMigratePool
+        demands:
+          - agent.name -equals AzureMod
+      steps:
+        # Use template for IIS deployment
+        - template: templates/DeploytoIIS.yml
+          parameters:
+            buildConfiguration: ${{ parameters.buildConfiguration }}
+            port: ${{ parameters.port }}
