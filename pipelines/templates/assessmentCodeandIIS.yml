@@ -24,7 +24,7 @@ parameters:
 - name: "Target"
   displayName: "Please input target location for deployment"
   type: "string"
-  default: "AppService.Linux"    
+  default: "AppService.Windows"    
   values:
     - "AppService.Linux"
     - "AppService.Windows"
@@ -58,11 +58,11 @@ steps:
             $toolPath = "$env:USERPROFILE\.dotnet\tools\appcat.exe"
             if ("${{ parameters.Source }}" -eq "Solution") {
               Write-Output "Running appcat analysis for Solution source..."
-              $toolPath analyze "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" -s "${{ parameters.Source }}" -t "${{ parameters.Target }}" --non-interactive
+              & $toolPath analyze "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" -s "${{ parameters.Source }}" -t "${{ parameters.Target }}" --non-interactive
             } elseif ("${{ parameters.Source }}" -eq "IISServer") {
               Write-Output "Running appcat analysis for IISServer source..."
               #appcat analyze "${{ parameters.websiteName }}" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --source "${{ parameters.Source }}" --target "${{ parameters.Target }}" --non-interactive
-              appcat analyze "${{ parameters.websiteName }}" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" --source "${{ parameters.Source }}" --target "${{ parameters.Target }}" --non-interactive
+              & $toolPath analyze "${{ parameters.websiteName }}" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" --source "${{ parameters.Source }}" --target "${{ parameters.Target }}" --non-interactive
             } else {
               Write-Output "Unsupported source type: ${{ parameters.Source }}"
             }
