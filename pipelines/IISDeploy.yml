@@ -7,7 +7,7 @@
 
 pool:
     # Agent pool to use for running jobs
-    name: AzureMigratePool
+    name: test
  
 parameters:
   # Build configuration parameter (Release/Debug)
@@ -45,9 +45,9 @@ stages:
   - job: Build
     displayName: 'Build'
     pool:
-      name: AzureMigratePool
+      name: test
       demands:
-        - agent.name -equals AzureMod
+        - agent.name -equals testWinAg
     steps:
       # Use template for .NET build
       - template: templates/DotNetBuild.yml
@@ -63,9 +63,9 @@ stages:
     - job: Deploy
       displayName: 'Deploy to IIS'
       pool: 
-        name: AzureMigratePool
+        name: test
         demands:
-          - agent.name -equals AzureMod
+          - agent.name -equals testWinAg
       steps:
         # Use template for IIS deployment
         - template: templates/DeploytoIIS.yml
