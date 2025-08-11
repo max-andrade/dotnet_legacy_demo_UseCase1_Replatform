@@ -6,7 +6,7 @@
 
 # Define the agent pool to be used for all jobs
 pool:
-    name: AzureMigratePool
+    name: test
 
 # Pipeline parameters for customizing the assessment
 parameters:
@@ -71,9 +71,9 @@ stages:
       - job: CodeAssessmentJob
         displayName: 'Code Assessment Job'
         pool:
-          name: AzureMigratePool
+          name: test
           demands:
-            - agent.name -equals AzureMod
+            - agent.name -equals testWinAg
         steps:
           # Use the assessment template and pass pipeline parameters
           - template: templates/assessmentCodeandIIS.yml
