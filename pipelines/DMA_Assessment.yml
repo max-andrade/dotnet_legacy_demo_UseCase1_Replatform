@@ -7,7 +7,7 @@
 
 pool:
     # Agent pool to use for running jobs
-    name: AzureMigratePool
+    name: test
 
 parameters:
   # Name for the DMA assessment
@@ -27,7 +27,7 @@ parameters:
   - name: "Server"
     displayName: "Server"
     type: "string"
-    default: "AppModVM01\\SQLEXPRESS"    
+    default: "vm-win-sql\\SQLEXPRESS"    
   # Database name (catalog)
   - name: "Catalog"
     displayName: "Catalog"
@@ -54,9 +54,9 @@ stages:
     - job: DMAAssessmentJob
       displayName: 'DMA Assessment Job'
       pool:
-        name: AzureMigratePool
+        name: test
         demands:
-          - agent.name -equals AzureMod
+          - agent.name -equals testSqlAg
       steps:
         # Use template to run DMA assessment with provided parameters
         - template: templates/DBAssessment.yml
