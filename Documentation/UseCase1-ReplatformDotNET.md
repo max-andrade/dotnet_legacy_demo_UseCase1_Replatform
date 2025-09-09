@@ -27,11 +27,11 @@ The demo covers 3 main steps:
 
 3. Under "Azure Migrate: Discovery and assessment", Click on Discovered servers to view the list of discovered servers.
 
-![Discovered Servers](./images/discovered_servers.png)
+![Discovered Servers](./images/Azure_migrate_page.jpg)
 
 4. In the filter set the appliance name to "appl-mig-new" to view the servers discovered by the appliance.
 
-![Filter Appliance Name](./images/filter_appliance_name.png)
+![Filter Appliance Name](./images/Discovered_server.png)
 
 5. Click on the DB Instances count to view the list of discovered databases.
 
@@ -45,15 +45,15 @@ The demo covers 3 main steps:
 
 10. Review the webapp assessment details, including the estimated cost of running the application in Azure.
 
-![Web App Assessment](./images/web_app_assessment.png)
+![Web App Assessment](./images/web_app_dotnet.png)
 
-![Azure App Service Code Assessment](./images/azure_app_service_code_assessment.png)
+![web-app-report-dot-net](./images/web-app-report-dot-net.png)
 
 11. Review the database assessment details, including the estimated cost of running the database in Azure.
 
-![Database Assessment](./images/database_assessment.png)
+![Database Assessment](./images/DBAssessment.png)
 
-![DB Readiness](./images/db_readiness.png)
+![DB Readiness](./images/Assessment_report.png)
 
   
 
