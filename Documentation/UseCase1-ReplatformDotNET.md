@@ -59,35 +59,59 @@ The demo covers 3 main steps:
 
 ## Step 2: Modernize
 
-1. Open Visual Studio and `GitHub Copilot app modernization - upgrade for .NET`.
-
-2. Fork the .NET Legacy Application from Azure DevOps to a new repository in the same project.
-
-   - The repository can be found at: https://dev.azure.com/ADOSDLCTest/AppModernization/_git/dotnet_legacy_demo
-
-1. Open the forked repository in Visual Studio.
+1. Open Visual Studio.
 
 2. Select the **Extensions** > **Manage Extensions** menu to open **Extension Manager**.
+
+    ![visual-studio-extension](./images/visual-studio-extension.png)
+
+
 3. Select the **Browse** tab.
 4. Enter `GitHub Copilot app modernization` into the search box.
 5. Select **GitHub Copilot app modernization**, and then select **Install**.
-![visual-studio-manage-extensions](./images/visual-studio-manage-extensions.png)
+    ![visual-studio-manage-extensions](./images/visual-studio-manage-extensions.png)
 6. Once the extension finishes downloading, close Visual Studio to automatically start the installation.
-![install-prompt](./images/install-prompt.png)
+
+    ![install-prompt](./images/install-prompt.png)
+    
+    ![install-prompt](./images/install-complete-prompt.png)
+
 7. Select **Modify** and follow the instructions to install the extension.
-8. Open the Visual Studio and select the project repository folder
-9. open the Solution Explorer -> Right Click on the Solution ->Select upgrade with GitHub Copilot -> then follow accordingly.
-![github-copilot-select](./images/github-copilot-select.png)
-10. It will create a Upgrade plan, adjust it if needed.
 
-![dotnet-upgrade-plan](./images/dotnet-upgrade-plan.png)
+8. Fork the .NET Legacy Application from Azure DevOps to a new repository in the same project.
 
-11. Click on "Continue" to start the assessment.
-12. Review the assessment results, which will provide insights into the application's architecture, dependencies, and potential modernization opportunities.
-13. Click on "Upgrade" to upgrade the application to the latest version of .NET.
+    - The repository can be found at: https://dev.azure.com/ADOSDLCTest/AppModernization/_git/dotnet_legacy_demo
 
-14. Review the changes made by the upgrade process.
-15. Push changes to the forked repository.
+9. Open the forked repository in Visual Studio.
+
+10. Open the Visual Studio and select the project repository folder
+11. open the Solution Explorer -> Right Click on the Solution -> Select upgrade with GitHub Copilot -> then follow accordingly.
+    ![github-copilot-select](./images/github-copilot-select.png)
+    
+    ![github-copilot-1](./images/github-copilot-1.png)
+
+    ![github-copilot-1](./images/github-copilot-2.png)
+
+    ![github-copilot-1](./images/github-copilot-3.png)
+
+    ![github-copilot-1](./images/github-copilot-4.png)
+
+    ![github-copilot-1](./images/github-copilot-5.png)
+
+    ![github-copilot-1](./images/github-copilot-6.png)
+
+12. It will create a Upgrade plan, adjust it if needed.
+
+    ![dotnet-upgrade-plan](./images/dotnet-upgrade-plan.png)
+
+13. Click on "Continue" to start the assessment.
+14. Review the assessment results, which will provide insights into the application's architecture, dependencies, and potential modernization opportunities.
+15. Click on "Upgrade" to upgrade the application to the latest version of .NET.
+
+16. Review the changes made by the upgrade process.
+    ![dotnet-upgrade-report](./images/dotnet-upgrade-report.png)
+
+17. Push changes to the forked repository.
 
   
 
