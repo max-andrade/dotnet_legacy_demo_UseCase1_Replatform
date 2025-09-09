@@ -121,18 +121,16 @@ The demo covers 3 main steps:
 
 2. Open the "Pipelines" section and run the following pipelines in the same order as below:
 
-   - **Database Assessment and Migration**: These pipelines will assess the database and migrate it to Azure SQL Database.
+    - **Database Assessment and Migration**: These pipelines will assess the database and migrate it to Azure SQL Database.
 
       1. DOTNET_DEMO_legacy_DMA_Assessment
 
       2. DOTNET_DEMO_upgraded_Db_azure_migration
+- **.NET Application Deployment**: This pipeline will deploy the modernized .NET application to Azure App Service.
+    1. DOTNET_DEMO_upgraded_AppMigratetoazure
 
-   - **.NET Application Deployment**: This pipeline will deploy the modernized .NET application to Azure App Service.
+    2. Monitor the pipeline runs to ensure that the deployment is successful.
 
-      1. DOTNET_DEMO_upgraded_AppMigratetoazure
+    3. Once the pipelines have completed successfully, navigate to the Azure portal and verify that the modernized .NET application is running in Azure App Service.
 
-2. Monitor the pipeline runs to ensure that the deployment is successful.
-
-3. Once the pipelines have completed successfully, navigate to the Azure portal and verify that the modernized .NET application is running in Azure App Service.
-
-4. Open the URL of the deployed application to verify that it is functioning as expected https://onlinestore-app-demo.azurewebsites.net
+    4. Open the URL of the deployed application to verify that it is functioning as expected https://onlinestore-app-demo.azurewebsites.net
