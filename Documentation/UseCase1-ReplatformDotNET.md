@@ -133,4 +133,4 @@ The demo covers 3 main steps:
 
     3. Once the pipelines have completed successfully, navigate to the Azure portal and verify that the modernized .NET application is running in Azure App Service.
 
-    4. Open the URL of the deployed application to verify that it is functioning as expected https://onlinestore-app-demo.azurewebsites.net
+    4. Open the URL of the deployed application to verify that it is functioning as expected https://onlinestore-app-demo-new.azurewebsites.net
