@@ -32,9 +32,9 @@ variables:
     value: $(Build.BuildId)
   # IIS Website and App Pool names
   - name: websiteName
-    value: 'OnlineShopping'
+    value: 'pharmacy'
   - name: appPoolName
-    value: 'OnlineShopping'  
+    value: 'pharmacy'  
 
 
 # Build Stage: Compiles the .NET application
