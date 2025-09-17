@@ -19,7 +19,7 @@ parameters:
   - name: port
     displayName: 'siteport'
     type: string
-    default: '56625'
+    default: '56627'
 
 variables:
   # Variable group containing IIS server credentials
