@@ -14,7 +14,7 @@ steps:
   - task: UseDotNet@2  
     displayName: 'Install .NET Core SDK'
     inputs:
-      version: '3.1.X'
+      version: '3.1'
 
   # Install NuGet tool
   - task: NuGetToolInstaller@1
