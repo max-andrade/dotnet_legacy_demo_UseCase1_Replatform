@@ -61,7 +61,7 @@ stages:
     variables:
       # Repository name variable
       - name: "reponame"
-        value: "pharmacy"
+        value: "Pharmacy"
 
       # Path to the checked-out repository
       - name: "repopath"
