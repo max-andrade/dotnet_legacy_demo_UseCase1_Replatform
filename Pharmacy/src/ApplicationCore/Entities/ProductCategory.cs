@@ -13,11 +13,11 @@ namespace PharmacyNetwork.ApplicationCore.Entities
         public int CategId { get; set; }
 
         [Required]
-        [Display(Name = "Название категории")]
+    [Display(Name = "Category Name")]
         public string CategName { get; set; }
 
         [Required]
-        [Display(Name = "Процент наценки на категорию")]
+    [Display(Name = "Category Markup Percentage")]
         public decimal CategMarkup { get; set; }
 
         public virtual ICollection<MedicalItem> MedicalItem { get; set; }

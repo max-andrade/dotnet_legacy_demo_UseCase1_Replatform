@@ -15,11 +15,11 @@ namespace PharmacyNetwork.ApplicationCore.Entities
         public int PharmId { get; set; }
 
         [Required]
-        [Display(Name = "Название аптеки")]
+    [Display(Name = "Pharmacy Name")]
         public string PharmName { get; set; }
 
         [Required]
-        [Display(Name = "Адрес аптеки")]
+    [Display(Name = "Pharmacy Address")]
         public string PharmAddress { get; set; }
 
         public virtual ICollection<Income> Income { get; set; }

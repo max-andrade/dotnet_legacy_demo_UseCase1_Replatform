@@ -5,15 +5,15 @@ namespace PharmacyNetwork.ApplicationCore.Entities
     public partial class Check
     {
         [Required]
-        [Display(Name = "Медицинский товар")]
+    [Display(Name = "Medical Item")]
         public int MedItemId { get; set; }
 
         [Required]
-        [Display(Name = "Код покупки")]
+    [Display(Name = "Purchase Code")]
         public int PurchId { get; set; }
 
         [Required]
-        [Display(Name = "Количество")]
+    [Display(Name = "Quantity")]
         public int ItemCount { get; set; }
 
         public virtual MedicalItem MedItem { get; set; }

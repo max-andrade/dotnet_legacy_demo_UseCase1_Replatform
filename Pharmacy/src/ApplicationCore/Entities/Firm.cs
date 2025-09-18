@@ -13,19 +13,19 @@ namespace PharmacyNetwork.ApplicationCore.Entities
         public int FirmId { get; set; }
 
         [Required]
-        [Display(Name = "Название фирмы")]
+    [Display(Name = "Firm Name")]
         public string FirmName { get; set; }
 
         [Required]
-        [Display(Name = "Адрес фирмы")]
+    [Display(Name = "Firm Address")]
         public string FirmAddress { get; set; }
 
         [Required]
-        [Display(Name = "Контакты фирмы")]
+    [Display(Name = "Firm Contact")]
         public string FirmContact { get; set; }
 
         [Required]
-        [Display(Name = "Процент наценки на фирму")]
+    [Display(Name = "Firm Markup Percentage")]
         [Range(typeof(decimal), "0,1", "99,99")]
         public decimal FirmMarkup { get; set; }
 

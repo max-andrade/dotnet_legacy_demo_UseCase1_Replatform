@@ -12,23 +12,23 @@ namespace PharmacyNetwork.ApplicationCore.Entities
         }
 
         [Required]
-        [Display(Name = "Код покупки")]
+    [Display(Name = "Purchase Code")]
         public int PurchId { get; set; }
 
         [Required]
-        [Display(Name = "Аптека")]
+    [Display(Name = "Pharmacy")]
         public int PharmId { get; set; }
 
         [Required]
-        [Display(Name = "Дата и время покупки")]
+    [Display(Name = "Purchase DateTime")]
         public DateTime PurchDate { get; set; }
 
         [Required]
-        [Display(Name = "Сумма покупки")]
+    [Display(Name = "Purchase Amount")]
         public decimal PurchAmount { get; set; }
 
         [Required]
-        [Display(Name = "Процент скидки")]
+    [Display(Name = "Discount Percentage")]
         public decimal PurchDiscountPercent { get; set; }
 
         public virtual Pharmacy Pharm { get; set; }

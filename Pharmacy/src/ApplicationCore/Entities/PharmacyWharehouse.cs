@@ -11,15 +11,15 @@ namespace PharmacyNetwork.ApplicationCore.Entities
         }
 
         [Required]
-        [Display(Name = "Аптека")]
+    [Display(Name = "Pharmacy")]
         public int PharmId { get; set; }
 
         [Required]
-        [Display(Name = "Медицинский товар")]
+    [Display(Name = "Medical Item")]
         public int MedItemId { get; set; }
 
         [Required]
-        [Display(Name = "Количество на складе")]
+    [Display(Name = "Stock Quantity")]
         public int ItemCount { get; set; }
 
         public virtual MedicalItem MedItem { get; set; }

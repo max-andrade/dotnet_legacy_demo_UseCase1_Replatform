@@ -12,15 +12,15 @@ namespace PharmacyNetwork.ApplicationCore.Entities
         }
 
         [Required]
-        [Display(Name = "Номер поступления")]
+    [Display(Name = "Income Number")]
         public int IncomeId { get; set; }
 
         [Required]
-        [Display(Name = "Аптека")]
+    [Display(Name = "Pharmacy")]
         public int PharmId { get; set; }
 
         [Required]
-        [Display(Name = "Дата и время поступления")]
+    [Display(Name = "Date and Time of Income")]
         public DateTime IncomeDate { get; set; }
 
         public virtual Pharmacy Pharm { get; set; }

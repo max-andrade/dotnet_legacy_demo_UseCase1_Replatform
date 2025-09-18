@@ -15,26 +15,26 @@ namespace PharmacyNetwork.ApplicationCore.Entities
         public int MedItemId { get; set; }
 
         [Required]
-        [Display(Name = "Фирма производитель")]
+    [Display(Name = "Manufacturer")]
         public int FirmId { get; set; }
 
         [Required]
-        [Display(Name = "Категория товара")]
+    [Display(Name = "Product Category")]
         public int CategId { get; set; }
 
-        [Required(ErrorMessage = "Введите название товара!")]
-        [Display(Name = "Название товара")]
+    [Required(ErrorMessage = "Enter the product name!")]
+    [Display(Name = "Product Name")]
         public string MedItemName { get; set; }
 
         [DataType(DataType.MultilineText)]
-        [Display(Name = "Описание")]
+    [Display(Name = "Description")]
         public string MedItemDescrip { get; set; }
 
-        [Required(ErrorMessage = "Введите закупочную цену!")]
-        [Display(Name = "Цена (закупочная)")]
+    [Required(ErrorMessage = "Enter the purchase price!")]
+    [Display(Name = "Purchase Price")]
         public decimal MedItemPrice { get; set; }
 
-        [Display(Name = "Цена")]
+    [Display(Name = "Price")]
         public decimal? MedItemPriceMarkup { get; set; }
 
         public virtual ProductCategory Categ { get; set; }
