@@ -63,7 +63,7 @@ namespace PharmacyNetwork.Web.Features.MedicalItems
 
             var list = new List<SelectListItem>()
             {
-                new SelectListItem("Все фирмы", null, true)
+                new SelectListItem("All Firms", null, true)
             };
 
             list.AddRange(firms.Select(firm => new SelectListItem(firm.FirmName, firm.FirmId.ToString())));
@@ -77,7 +77,7 @@ namespace PharmacyNetwork.Web.Features.MedicalItems
 
             var list = new List<SelectListItem>()
             {
-                new SelectListItem("Все категории", null, true)
+                new SelectListItem("All Categories", null, true)
             };
 
             list.AddRange(categories.Select(category => new SelectListItem(category.CategName, category.CategId.ToString())));
