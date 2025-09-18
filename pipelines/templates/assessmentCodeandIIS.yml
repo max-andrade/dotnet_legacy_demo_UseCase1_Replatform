@@ -74,8 +74,8 @@ steps:
             # Run analysis based on the selected source type
             if ("${{ parameters.Source }}" -eq "Solution") {
               Write-Output "Running appcat analysis for Solution source..."
-              # Analyze the OnlineStore.csproj for solution-based assessment
-              & $toolPath analyze "$(Agent.BuildDirectory)\s\OnlineStore\OnlineStore.csproj" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" -s "${{ parameters.Source }}" -t "${{ parameters.Target }}" --non-interactive
+              # Analyze the Pharmacy.csproj for solution-based assessment
+              & $toolPath analyze "$(Agent.BuildDirectory)\s\pharmacy\src\Web\Web.csproj" --report "$(Agent.BuildDirectory)\${{ parameters.reportName }}$(Build.BuildNumber)" --serializer "${{ parameters.formateOfReport }}" -s "${{ parameters.Source }}" -t "${{ parameters.Target }}" --non-interactive
             } elseif ("${{ parameters.Source }}" -eq "IISServer") {
               Write-Output "Running appcat analysis for IISServer source..."
               # Analyze the IIS website for server-based assessment
