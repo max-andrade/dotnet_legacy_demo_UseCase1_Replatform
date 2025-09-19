@@ -1,0 +1,16 @@
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\bin\Debug\netcoreapp3.1\Infrastructure.deps.json
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\bin\Debug\netcoreapp3.1\Infrastructure.runtimeconfig.json
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\bin\Debug\netcoreapp3.1\Infrastructure.runtimeconfig.dev.json
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\bin\Debug\netcoreapp3.1\Infrastructure.dll
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\bin\Debug\netcoreapp3.1\Infrastructure.pdb
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\bin\Debug\netcoreapp3.1\ApplicationCore.dll
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\bin\Debug\netcoreapp3.1\ApplicationCore.pdb
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\obj\Debug\netcoreapp3.1\Infrastructure.csproj.AssemblyReference.cache
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\obj\Debug\netcoreapp3.1\Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\obj\Debug\netcoreapp3.1\Infrastructure.AssemblyInfoInputs.cache
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\obj\Debug\netcoreapp3.1\Infrastructure.AssemblyInfo.cs
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\obj\Debug\netcoreapp3.1\Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\obj\Debug\netcoreapp3.1\Infrastr.15EFFBFE.Up2Date
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\obj\Debug\netcoreapp3.1\Infrastructure.dll
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\obj\Debug\netcoreapp3.1\Infrastructure.pdb
+C:\Users\azureuser\Downloads\PharmacyNetwork-master\PharmacyNetwork-master\src\Infrastructure\obj\Debug\netcoreapp3.1\Infrastructure.genruntimeconfig.cache

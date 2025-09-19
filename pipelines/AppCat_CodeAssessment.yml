@@ -51,7 +51,7 @@ parameters:
   - name: "websiteName"
     displayName: "websiteName"
     type: "string"
-    default: "OnlineShopping"
+    default: "pharmacy"
 
 # Define pipeline stages
 stages:
@@ -61,7 +61,7 @@ stages:
     variables:
       # Repository name variable
       - name: "reponame"
-        value: "OnlineStore"
+        value: "Pharmacy"
 
       # Path to the checked-out repository
       - name: "repopath"

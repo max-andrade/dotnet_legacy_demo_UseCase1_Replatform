@@ -19,7 +19,7 @@ parameters:
   - name: port
     displayName: 'siteport'
     type: string
-    default: '56625'
+    default: '56627'
 
 variables:
   # Variable group containing IIS server credentials
@@ -32,9 +32,9 @@ variables:
     value: $(Build.BuildId)
   # IIS Website and App Pool names
   - name: websiteName
-    value: 'OnlineShopping'
+    value: 'pharmacy'
   - name: appPoolName
-    value: 'OnlineShopping'  
+    value: 'pharmacy'  
 
 
 # Build Stage: Compiles the .NET application
