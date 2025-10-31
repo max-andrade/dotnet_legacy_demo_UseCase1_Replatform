@@ -47,7 +47,7 @@ stages:
     pool:
       name: test
       demands:
-        - agent.name -equals testWinAg
+        - agent.name -equals testWinAg1
     steps:
       # Use template for .NET build
       - template: templates/DotNetBuild.yml
@@ -65,7 +65,7 @@ stages:
       pool: 
         name: test
         demands:
-          - agent.name -equals testWinAg
+          - agent.name -equals testWinAg1
       steps:
         # Use template for IIS deployment
         - template: templates/DeploytoIIS.yml
