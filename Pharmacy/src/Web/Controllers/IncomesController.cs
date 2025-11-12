@@ -43,7 +43,7 @@ namespace PharmacyNetwork.Web.Controllers
         {
             var listIncomes = HttpContext.Session.Get<List<IncomeItem>>("Incomes");
 
-            if (listIncomes.IsNullOrEmpty())
+            if (listIncomes == null || !listIncomes.Any())
             {
                 listIncomes = new List<IncomeItem>();
                 HttpContext.Session.Set<List<IncomeItem>>("Incomes", listIncomes);
