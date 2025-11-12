@@ -1,5 +1,4 @@
-﻿@using Castle.Core.Internal
-@using Microsoft.EntityFrameworkCore.Query.SqlExpressions
+﻿@using Microsoft.EntityFrameworkCore.Query.SqlExpressions
 @using PharmacyNetwork.ApplicationCore.Entities
 @using PharmacyNetwork.ApplicationCore.Interfaces
 @model List<PharmacyNetwork.Web.Models.CartItem>
@@ -14,7 +13,7 @@
 
 <h1 class="mb-3 text-center">Корзина</h1>
 
-@if (!Model.IsNullOrEmpty())
+@if (Model != null && Model.Any())
 {
     <div class="table-responsive">
         <table data-toggle="table"
@@ -101,4 +100,4 @@ else
     <script src="~/lib/bootstrap-table/dist/extensions/filter-control/bootstrap-table-filter-control.min.js"></script>
     <script src="~/lib/bootstrap-table/dist/bootstrap-table-locale-all.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-}
+}}
