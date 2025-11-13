@@ -2,10 +2,13 @@ using System;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using PharmacyNetwork.Infrastructure.Identity;
+using Azure.Identity;
+using Azure.Extensions.AspNetCore.Configuration.Secrets;
 
 namespace PharmacyNetwork.Web
 {
@@ -24,8 +27,12 @@ namespace PharmacyNetwork.Web
                 {
                     var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
                     var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+                    var configuration = services.GetRequiredService<IConfiguration>();
 
-                    await AppIdentityDbContextSeed.SeedAsync(userManager, roleManager);
+                    // Retrieve default password from configuration (Key Vault or appsettings)
+                    var defaultPassword = configuration["DefaultPassword"];
+
+                    await AppIdentityDbContextSeed.SeedAsync(userManager, roleManager, defaultPassword);
                     
                 }
                 catch (Exception ex)
@@ -40,6 +47,18 @@ namespace PharmacyNetwork.Web
 
         public static IHostBuilder CreateHostBuilder(string[] args) =>
             Host.CreateDefaultBuilder(args)
+                .ConfigureAppConfiguration((context, config) =>
+                {
+                    var builtConfig = config.Build();
+                    var keyVaultName = builtConfig["KeyVaultName"];
+                    
+                    // Only configure Key Vault if KeyVaultName is provided
+                    if (!string.IsNullOrEmpty(keyVaultName))
+                    {
+                        var keyVaultUri = new Uri($"https://{keyVaultName}.vault.azure.net/");
+                        config.AddAzureKeyVault(keyVaultUri, new DefaultAzureCredential());
+                    }
+                })
                 .ConfigureWebHostDefaults(webBuilder =>
                 {
                     webBuilder.UseStartup<Startup>();
