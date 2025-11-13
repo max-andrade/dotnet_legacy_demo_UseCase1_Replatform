@@ -1,5 +1,4 @@
-﻿@using Castle.Core.Internal
-@using Microsoft.EntityFrameworkCore.Query.SqlExpressions
+﻿@using Microsoft.EntityFrameworkCore.Query.SqlExpressions
 @using PharmacyNetwork.ApplicationCore.Entities
 @using PharmacyNetwork.ApplicationCore.Interfaces
 @model List<PharmacyNetwork.Web.Models.CartItem>
@@ -14,7 +13,7 @@
 
 <h1 class="mb-3 text-center">Корзина</h1>
 
-@if (!Model.IsNullOrEmpty())
+@if (Model != null && Model.Any())
 {
     <div class="table-responsive">
         <table data-toggle="table"
