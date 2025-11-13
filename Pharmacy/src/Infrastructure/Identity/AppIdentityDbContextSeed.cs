@@ -7,8 +7,11 @@ namespace PharmacyNetwork.Infrastructure.Identity
 {
     public class AppIdentityDbContextSeed
     {
-        public static async Task SeedAsync(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager)
+        public static async Task SeedAsync(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager, string defaultPassword = null)
         {
+            // Use provided password or fall back to constant
+            var password = defaultPassword ?? AuthorizationConstants.DEFAULT_PASSWORD;
+
             await roleManager.CreateAsync(new IdentityRole(AuthorizationConstants.Roles.ADMINSTRATORS));
             await roleManager.CreateAsync(new IdentityRole(AuthorizationConstants.Roles.USERS));
 
@@ -18,7 +21,7 @@ namespace PharmacyNetwork.Infrastructure.Identity
                 UserName = "demo.user@gmail.com",
                 Email = "demo.user@gmail.com"
             };
-            await userManager.CreateAsync(defaultUser, AuthorizationConstants.DEFAULT_PASSWORD);
+            await userManager.CreateAsync(defaultUser, password);
 
             // Create demo admin
             var defaultAdmin = new ApplicationUser
@@ -26,7 +29,7 @@ namespace PharmacyNetwork.Infrastructure.Identity
                 UserName = "demo.admin@gmail.com",
                 Email = "demo.admin@gmail.com"
             };
-            await userManager.CreateAsync(defaultAdmin, AuthorizationConstants.DEFAULT_PASSWORD);
+            await userManager.CreateAsync(defaultAdmin, password);
 
             // Add admin role for demo admin
             defaultAdmin = await userManager.FindByEmailAsync(defaultAdmin.Email);

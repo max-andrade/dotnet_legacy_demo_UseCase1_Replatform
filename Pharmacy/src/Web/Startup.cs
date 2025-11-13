@@ -13,6 +13,7 @@ using PharmacyNetwork.ApplicationCore.Interfaces;
 using PharmacyNetwork.Infrastructure.Data;
 using  PharmacyNetwork.Infrastructure.Identity;
 using PharmacyNetwork.Infrastructure.Logging;
+using PharmacyNetwork.Web.Services;
 
 namespace PharmacyNetwork.Web
 {
@@ -39,6 +40,9 @@ namespace PharmacyNetwork.Web
 
             services.AddScoped(typeof(IAsyncRepository<>), typeof(EfRepository<>));
             services.AddScoped(typeof(IAppLogger<>), typeof(LoggerAdapter<>));
+
+            // Register KeyVault Secret Service
+            services.AddSingleton<ISecretService, KeyVaultSecretService>();
 
             // Add Identity DbContext
             services.AddDbContext<AppIdentityDbContext>(options =>
